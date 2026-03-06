@@ -1,0 +1,7 @@
+@import "@livia/tokens/src/styles/tokens.css";
+@import "@livia/tokens/src/styles/typography.css";
+@import "@livia/tokens/src/styles/components.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

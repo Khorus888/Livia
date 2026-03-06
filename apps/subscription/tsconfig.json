@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@livia/ui": ["../../packages/ui/src"],
+      "@livia/ui/*": ["../../packages/ui/src/*"],
+      "@livia/tokens": ["../../packages/tokens/src"],
+      "@livia/tokens/*": ["../../packages/tokens/src/*"],
+      "@livia/shared": ["../../packages/shared/src"],
+      "@livia/shared/*": ["../../packages/shared/src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

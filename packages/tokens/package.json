@@ -1,0 +1,9 @@
+{
+  "name": "@livia/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    "./styles/*": "./src/styles/*",
+    "./tailwind": "./src/tailwind.config.ts"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@livia/ui",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./components": "./src/components/index.ts",
+    "./inputs": "./src/inputs/index.ts",
+    "./layout": "./src/layout/index.ts"
+  },
+  "peerDependencies": {
+    "react": "^18",
+    "react-dom": "^18",
+    "framer-motion": "^12.35.0",
+    "lucide-react": "^0.577.0"
+  }
+}
