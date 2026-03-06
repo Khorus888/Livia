@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ── Primary (deep indigo) ── */
+  --color-primary: #2B41C7;
+  --color-primary-hover: #1E319D;
+  --color-primary-light: #EEF1FF;
+  --color-primary-lighter: #F5F7FF;
+  --color-primary-dark: #1a2d8a;
+
+  /* ── Surfaces ── */
+  --color-surface: #F9FAFB;
+  --color-surface-card: #FFFFFF;
+  --color-surface-secondary: #f5f6f8;
+  --color-surface-tertiary: #eef0f3;
+
+  /* ── Text ── */
+  --color-text-primary: #1a1a2e;
+  --color-text-secondary: #5c5f6e;
+  --color-text-tertiary: #9497a5;
+  --color-text-inverse: #ffffff;
+
+  /* ── Borders ── */
+  --color-border: #d5d8e0;
+  --color-border-hover: #b8bcc8;
+  --color-border-focus: #2B41C7;
+
+  /* ── Feedback ── */
+  --color-success: #10b981;
+  --color-success-light: #d1fae5;
+  --color-error: #e54444;
+  --color-error-light: #fef0f0;
+
+  /* ── Disabled ── */
+  --color-disabled: #e2e4ea;
+  --color-disabled-text: #b0b3bd;
+
+  /* ── Typography ── */
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* ── Radius ── */
+  --radius-card: 16px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+
+  /* ── Shadows ── */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+  /* ── Layout ── */
+  --max-width-container: 1200px;
+  --max-width-content: 520px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Transition utilities ── */
+@layer utilities {
+  .transition-default {
+    @apply transition-all duration-200 ease-in-out;
+  }
+}
+
+/* ── Page transition ── */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

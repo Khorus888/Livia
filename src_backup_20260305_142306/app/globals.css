@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ── Material Design 3 — Baseline Purple Theme ── */
+  /* Generated from seed #6750A4 via @material/material-color-utilities */
+
+  /* ── Primary ── */
+  --color-primary: #6750A4;            /* Primary */
+  --color-on-primary: #FFFFFF;         /* On Primary */
+  --color-primary-light: #E9DDFF;      /* Primary Container */
+  --color-primary-dark: #22005D;       /* On Primary Container */
+  --color-primary-hover: #4F378A;      /* Primary Container (dark) — hover state */
+
+  /* ── Secondary ── */
+  --color-secondary: #625B71;          /* Secondary */
+  --color-secondary-container: #E8DEF8; /* Secondary Container */
+
+  /* ── Tertiary ── */
+  --color-tertiary: #7E5260;           /* Tertiary */
+  --color-tertiary-container: #FFD9E3; /* Tertiary Container */
+
+  /* ── Surfaces (M3 elevation hierarchy) ── */
+  --color-surface: #FDF8FD;            /* Surface — base layer */
+  --color-surface-dim: #DDD8DD;        /* Surface Dim */
+  --color-surface-bright: #FDF8FD;     /* Surface Bright */
+  --color-surface-lowest: #FFFFFF;     /* Surface Container Lowest — cards au plus haut contraste */
+  --color-surface-low: #F7F2F7;        /* Surface Container Low ← FOND DE PAGE */
+  --color-surface-container: #F2ECF1;  /* Surface Container ← hover, inputs */
+  --color-surface-high: #ECE7EB;       /* Surface Container High ← icônes, badges */
+  --color-surface-highest: #E6E1E6;    /* Surface Container Highest ← disabled bg */
+  --color-surface-variant: #E7E0EB;    /* Surface Variant */
+
+  /* Aliases sémantiques pour le code existant */
+  --color-surface-card: var(--color-surface-lowest);   /* Cartes = Lowest (blanc) */
+  --color-surface-secondary: var(--color-surface-container); /* Hover/inputs */
+  --color-surface-tertiary: var(--color-surface-high);  /* Icônes, badges */
+
+  /* ── Text ── */
+  --color-text-primary: #1C1B1E;       /* On Surface */
+  --color-text-secondary: #49454E;     /* On Surface Variant */
+  --color-text-tertiary: #7A757F;      /* Outline */
+  --color-text-inverse: #FFFFFF;       /* On Primary */
+
+  /* ── Borders ── */
+  --color-border: #CAC4CF;            /* Outline Variant */
+  --color-border-hover: #7A757F;       /* Outline */
+  --color-border-focus: #6750A4;       /* Primary */
+
+  /* ── Feedback ── */
+  --color-success: #10b981;
+  --color-success-light: #d1fae5;
+  --color-error: #BA1A1A;             /* Error */
+  --color-error-light: #FFDAD6;       /* Error Container */
+
+  /* ── Inverse ── */
+  --color-inverse-surface: #313033;    /* Inverse Surface */
+  --color-inverse-on-surface: #F4EFF4; /* Inverse On Surface */
+  --color-inverse-primary: #CFBCFF;    /* Inverse Primary */
+
+  /* ── Disabled ── */
+  --color-disabled: var(--color-surface-highest); /* Surface Container Highest */
+  --color-disabled-text: #1C1B1E38;    /* On Surface 38% opacity */
+
+  /* ── Typography ── */
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* ── Radius ── */
+  --radius-card: 16px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+
+  /* ── Shadows ── */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+  /* ── Layout ── */
+  --max-width-container: 1200px;
+  --max-width-content: 520px;
+}
+
+/* ── Material Design 3 — Dark Theme ── */
+/* Mapped from M3 dark color roles (seed #6750A4) */
+.dark {
+  /* ── Primary ── */
+  --color-primary: #CFBCFF;              /* P-80 */
+  --color-on-primary: #381E72;           /* P-20 */
+  --color-primary-light: #4F378B;        /* P-30 — Primary Container dark */
+  --color-primary-dark: #E9DDFF;         /* P-90 — On Primary Container dark */
+  --color-primary-hover: #7F67BE;        /* mid-tone hover */
+
+  /* ── Secondary ── */
+  --color-secondary: #CCC2DC;            /* S-80 */
+  --color-secondary-container: #4A4458;  /* S-30 */
+
+  /* ── Tertiary ── */
+  --color-tertiary: #EFB8C8;             /* T-80 */
+  --color-tertiary-container: #633B48;   /* T-30 */
+
+  /* ── Surfaces (M3 dark elevation hierarchy) ── */
+  --color-surface: #141218;              /* N-6  — Surface */
+  --color-surface-dim: #141218;          /* N-6  — Surface Dim */
+  --color-surface-bright: #3B383E;       /* N-24 — Surface Bright */
+  --color-surface-lowest: #0F0D13;       /* N-4  — Surface Container Lowest */
+  --color-surface-low: #1D1B20;          /* N-10 — Surface Container Low ← FOND DE PAGE */
+  --color-surface-container: #211F26;    /* N-12 — Surface Container */
+  --color-surface-high: #2B2930;         /* N-17 — Surface Container High */
+  --color-surface-highest: #36343B;      /* N-22 — Surface Container Highest */
+  --color-surface-variant: #49454F;      /* NV   — Surface Variant */
+
+  /* Aliases sémantiques */
+  --color-surface-card: #211F26;         /* cards = container level */
+  --color-surface-secondary: var(--color-surface-container);
+  --color-surface-tertiary: var(--color-surface-high);
+
+  /* ── Text ── */
+  --color-text-primary: #E6E1E6;         /* N-90 — On Surface */
+  --color-text-secondary: #CAC4CF;       /* NV-80 — On Surface Variant */
+  --color-text-tertiary: #938F99;         /* NV-60 — Outline */
+  --color-text-inverse: #1C1B1E;         /* dark text on light bg */
+
+  /* ── Borders ── */
+  --color-border: #49454F;               /* NV-30 — Outline Variant */
+  --color-border-hover: #938F99;          /* NV-60 — Outline */
+  --color-border-focus: #CFBCFF;          /* P-80 — Primary */
+
+  /* ── Feedback ── */
+  --color-success: #34d399;
+  --color-success-light: #064e3b;
+  --color-error: #FFB4AB;                /* E-80 */
+  --color-error-light: #93000A;          /* E-30 — Error Container */
+
+  /* ── Inverse ── */
+  --color-inverse-surface: #E6E1E6;      /* N-90 */
+  --color-inverse-on-surface: #313033;   /* N-20 */
+  --color-inverse-primary: #6750A4;      /* P-40 */
+
+  /* ── Disabled ── */
+  --color-disabled: var(--color-surface-highest);
+  --color-disabled-text: #E6E1E638;
+
+  /* ── Shadows (stronger in dark mode for visibility) ── */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-low);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Transition utilities ── */
+@layer utilities {
+  .transition-default {
+    @apply transition-all duration-200 ease-in-out;
+  }
+}
+
+/* ── Page transition ── */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

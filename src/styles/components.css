@@ -1,0 +1,334 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Transition utilities ── */
+@layer utilities {
+  .transition-default {
+    @apply transition-all duration-200 ease-in-out;
+  }
+}
+
+/* ── Page transition ── */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── M3 Expressive — staggered entrance ── */
+@keyframes expressiveIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-expressive-in {
+  animation: expressiveIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Staggered delays */
+.stagger-1 { animation-delay: 0.06s; }
+.stagger-2 { animation-delay: 0.12s; }
+.stagger-3 { animation-delay: 0.18s; }
+.stagger-4 { animation-delay: 0.24s; }
+.stagger-5 { animation-delay: 0.30s; }
+
+/* ══════════════════════════════════════════════
+   M3 EXPRESSIVE — SPRING PHYSICS MOTION
+   Replace ease-in-out with physics-based springs.
+   "spatial" = overshoot spring for movement
+   "effects" = gentle spring for fades/color
+   ══════════════════════════════════════════════ */
+
+/* Spring curves (stiffness + damping simulated via cubic-bezier) */
+/* Spatial spring: snappy with slight overshoot — for position/scale */
+/* Effects spring: smooth, no overshoot — for opacity/color */
+
+.spring-spatial {
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.spring-effects {
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ── Button spring press ── */
+@keyframes btnPress {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.93); }
+  70% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.btn-expressive {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-expressive:active {
+  animation: btnPress 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ══════════════════════════════════════════════
+   M3 EXPRESSIVE — SHAPE MORPHING & TENSION
+   Asymmetric border-radius creates "tension"
+   that guides the eye to key actions.
+   ══════════════════════════════════════════════ */
+
+/* Tension shape: 3 rounded corners + 1 sharper = directional focus */
+.shape-tension-br {
+  border-radius: 24px 24px 8px 24px; /* sharp bottom-right */
+}
+.shape-tension-bl {
+  border-radius: 24px 24px 24px 8px; /* sharp bottom-left */
+}
+.shape-tension-tl {
+  border-radius: 8px 24px 24px 24px; /* sharp top-left */
+}
+.shape-tension-tr {
+  border-radius: 24px 8px 24px 24px; /* sharp top-right */
+}
+
+/* Organic squircle for avatars, icons */
+.shape-squircle {
+  border-radius: 28%;
+}
+
+/* Hero shape: extra round, pill-like but with a notch */
+.shape-hero {
+  border-radius: 32px 32px 28px 28px;
+}
+
+/* Shape morph transition (smooth corner animation) */
+.shape-morph {
+  transition: border-radius 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ══════════════════════════════════════════════
+   M3 EXPRESSIVE — VIBRANT CONTAINERS
+   "Vibrant" = colorful emphasis containers
+   "Standard" = neutral background containers
+   Use vibrant sparingly for hero moments.
+   ══════════════════════════════════════════════ */
+
+.container-vibrant {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light) 0%,
+    color-mix(in srgb, var(--color-primary-light) 50%, var(--color-surface-lowest)) 100%
+  );
+  border: 1px solid var(--color-border);
+}
+
+/* Tertiary vibrant: for recommended offer emphasis */
+.container-vibrant-tertiary {
+  background: linear-gradient(
+    135deg,
+    var(--color-tertiary-container) 0%,
+    color-mix(in srgb, var(--color-tertiary-container) 35%, var(--color-surface-lowest)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-tertiary) 20%, transparent);
+}
+
+/* Warm vibrant: for ratings, testimonials */
+.container-vibrant-warm {
+  background: linear-gradient(
+    135deg,
+    var(--color-warm-bg) 0%,
+    color-mix(in srgb, var(--color-warm-bg) 40%, var(--color-surface-lowest)) 100%
+  );
+  border: 1px solid var(--color-warm-border);
+}
+
+/* ══════════════════════════════════════════════
+   M3 EXPRESSIVE — HERO MOMENTS
+   Max 1-2 per screen. Concise, delightful,
+   surprising. Full visual arsenal.
+   ══════════════════════════════════════════════ */
+
+/* Hero entrance — scale + fade + bounce */
+@keyframes heroReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-reveal {
+  animation: heroReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Subtle float for gems / hero elements */
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+.animate-float {
+  animation: subtleFloat 4s ease-in-out infinite;
+}
+
+/* Pulse glow ring for hero CTA */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(25, 25, 25, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(25, 25, 25, 0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* Gradient shimmer for premium text */
+@keyframes shimmerSlide {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ══════════════════════════════════════════════
+   M3 EXPRESSIVE — CARD INTERACTIONS
+   ══════════════════════════════════════════════ */
+
+.card-expressive {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.4s cubic-bezier(0.2, 0, 0, 1),
+              border-color 0.3s ease;
+}
+.card-expressive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* ══════════════════════════════════════════════
+   M3 EXPRESSIVE — RIPPLE EFFECT
+   Material Design signature interaction feedback
+   ══════════════════════════════════════════════ */
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(6);
+    opacity: 0;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   MESH GRADIENT — "Aurora Borealis / Holographic"
+   Organic blurred blobs that slowly drift.
+   Premium Gen-Z feel, Web3-inspired.
+   ══════════════════════════════════════════════ */
+
+.mesh-gradient-aurora {
+  position: relative;
+  overflow: hidden;
+  /* Fallback: clean light gray like Revolut */
+  background: var(--color-primary-light);
+}
+
+.mesh-gradient-aurora::before,
+.mesh-gradient-aurora::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Blob 1: Soft warm gray, top-left drift */
+.mesh-gradient-aurora::before {
+  width: 55%;
+  height: 70%;
+  top: -15%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(230, 230, 230, 0.8) 0%, rgba(200, 200, 200, 0.2) 60%, transparent 100%);
+  animation: auroraBlob1 12s ease-in-out infinite alternate;
+}
+
+/* Blob 2: Green halo, bottom-right (behind the gem — this gives the color pop) */
+.mesh-gradient-aurora::after {
+  width: 45%;
+  height: 55%;
+  bottom: -5%;
+  right: -5%;
+  background: radial-gradient(circle, var(--color-tertiary-container) 0%, rgba(16, 163, 127, 0.15) 60%, transparent 100%);
+  animation: auroraBlob2 10s ease-in-out infinite alternate;
+}
+
+@keyframes auroraBlob1 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8%, 10%) scale(1.1); }
+  100% { transform: translate(-5%, 5%) scale(0.95); }
+}
+@keyframes auroraBlob2 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-10%, -8%) scale(1.15); }
+  100% { transform: translate(5%, -5%) scale(0.9); }
+}
+
+/* Extra blob via a child element .aurora-blob-pink */
+/* Now a subtle warm/cool tone rather than actual pink */
+.aurora-blob-pink {
+  position: absolute;
+  width: 35%;
+  height: 45%;
+  top: 30%;
+  left: 25%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 220, 230, 0.35) 0%, transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 0;
+  animation: auroraBlobPink 14s ease-in-out infinite alternate;
+}
+
+@keyframes auroraBlobPink {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  50% { transform: translate(15%, -10%) scale(1.2); opacity: 0.7; }
+  100% { transform: translate(-8%, 8%) scale(0.9); opacity: 0.4; }
+}
+
+/* Dark mode: deeper, moodier blobs — Revolut-style dark */
+.dark .mesh-gradient-aurora {
+  background: var(--color-surface-container);
+}
+.dark .mesh-gradient-aurora::before {
+  background: radial-gradient(circle, rgba(60, 60, 60, 0.5) 0%, rgba(40, 40, 40, 0.15) 60%, transparent 100%);
+  opacity: 0.7;
+}
+.dark .mesh-gradient-aurora::after {
+  background: radial-gradient(circle, rgba(16, 163, 127, 0.25) 0%, rgba(16, 163, 127, 0.08) 60%, transparent 100%);
+  opacity: 0.8;
+}
+.dark .aurora-blob-pink {
+  background: radial-gradient(circle, rgba(80, 80, 90, 0.25) 0%, transparent 70%);
+}
