@@ -5,5 +5,16 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "scripts": {
+    "dev:subscription": "npm run dev -w apps/subscription",
+    "dev:website": "npm run dev -w apps/website",
+    "dev:client": "npm run dev -w apps/client-app",
+    "build:subscription": "npm run build -w apps/subscription",
+    "build:website": "npm run build -w apps/website",
+    "build:client": "npm run build -w apps/client-app",
+    "build:all": "npm run build:subscription && npm run build:website && npm run build:client",
+    "test:subscription": "npm run test -w apps/subscription",
+    "test:all": "npm run test:subscription"
+  }
 }
