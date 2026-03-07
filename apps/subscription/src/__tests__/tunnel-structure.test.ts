@@ -199,6 +199,7 @@ describe("contract documents content", () => {
       siret: "12345678901234",
       iban: "FR7630006000011234567890189",
       address: "1 rue de Paris, 75001 Paris",
+      cancelCurrentContract: false,
     });
     expect(Array.isArray(docs)).toBe(true);
     expect(docs.length).toBeGreaterThan(0);
@@ -228,6 +229,7 @@ describe("contract documents content", () => {
       siret: "12345678901234",
       iban: "FR7630006000011234567890189",
       address: "1 rue Test",
+      cancelCurrentContract: false,
     });
     const ids = docs.map((d) => d.id);
     expect(new Set(ids).size).toBe(ids.length);
