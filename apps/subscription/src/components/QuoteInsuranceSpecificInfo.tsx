@@ -41,7 +41,7 @@ export default function QuoteInsuranceSpecificInfo() {
           </p>
           <p className="text-[13px] text-text-secondary leading-relaxed">
             Vos cotisations Livia sont déductibles de votre revenu imposable.{" "}
-            <button className="text-primary font-bold hover:underline">
+            <button type="button" className="text-primary font-bold hover:underline">
               En savoir plus
             </button>
           </p>

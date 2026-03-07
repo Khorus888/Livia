@@ -76,6 +76,7 @@ export default function ContractDocumentViewer({
             const isActive = i === activeIndex;
             return (
               <button
+                type="button"
                 key={doc.id}
                 onClick={() => setActiveIndex(i)}
                 className={`shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-[12px] font-semibold transition-all duration-200 ${
@@ -106,6 +107,7 @@ export default function ContractDocumentViewer({
             const isActive = i === activeIndex;
             return (
               <button
+                type="button"
                 key={doc.id}
                 onClick={() => setActiveIndex(i)}
                 className={`flex items-center gap-3 px-3 py-3 rounded-xl text-left transition-all duration-200 ${

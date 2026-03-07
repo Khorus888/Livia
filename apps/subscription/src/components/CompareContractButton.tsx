@@ -14,6 +14,7 @@ interface CompareContractButtonProps {
 export default function CompareContractButton({ onClick, className = "" }: CompareContractButtonProps) {
   return (
     <button
+      type="button"
       onClick={onClick}
       className={`w-full bg-surface-card rounded-card px-5 py-5 flex items-center gap-4 cursor-pointer shadow-card card-expressive border border-border/60 hover:border-primary/30 transition-all duration-200 ${className}`}
     >

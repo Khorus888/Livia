@@ -114,6 +114,7 @@ export default function UploadStep({
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => onRemoveFile(i)}
                 className="w-7 h-7 rounded-full hover:bg-surface-secondary flex items-center justify-center shrink-0 transition-colors"
               >
@@ -144,6 +145,7 @@ export default function UploadStep({
 
         <div className="flex gap-3 mt-1">
           <button
+            type="button"
             onClick={() => fileInputRef.current?.click()}
             className="flex items-center gap-2 px-4 py-2.5 bg-primary text-text-inverse text-[13px] font-bold rounded-full hover:bg-primary-hover transition-colors"
           >
@@ -151,6 +153,7 @@ export default function UploadStep({
             Parcourir
           </button>
           <button
+            type="button"
             onClick={() => cameraInputRef.current?.click()}
             className="flex items-center gap-2 px-4 py-2.5 border-2 border-border text-text-primary text-[13px] font-bold rounded-full hover:border-primary/40 transition-colors"
           >
@@ -195,6 +198,7 @@ export default function UploadStep({
             {files.length > 1 ? "s" : ""} pour l&apos;analyse
           </p>
           <button
+            type="button"
             onClick={onStartAnalysis}
             className="group w-full py-4 bg-primary hover:bg-primary-hover text-text-inverse text-[15px] font-bold rounded-full flex items-center justify-center gap-2.5 transition-all duration-300 shadow-md hover:shadow-glow btn-expressive"
           >

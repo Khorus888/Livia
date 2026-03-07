@@ -135,6 +135,7 @@ export default function ResultsStep({
       {/* CTA final */}
       <div className="pt-2 pb-4 space-y-3">
         <button
+          type="button"
           onClick={onSubscribe}
           className="group w-full py-4 bg-primary hover:bg-primary-hover text-text-inverse text-[15px] font-bold rounded-full flex items-center justify-center gap-2.5 transition-all duration-300 shadow-md hover:shadow-glow btn-expressive"
         >
@@ -146,6 +147,7 @@ export default function ResultsStep({
           />
         </button>
         <button
+          type="button"
           onClick={onClose}
           className="w-full py-3 text-text-secondary text-[13px] font-semibold hover:text-text-primary transition-colors"
         >

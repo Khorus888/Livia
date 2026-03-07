@@ -123,6 +123,7 @@ function HeroCard({
           </p>
 
           <button
+            type="button"
             onClick={onSeeGuarantees}
             className="mt-2 w-full text-center text-[13px] text-text-primary font-bold hover:underline transition-default"
           >

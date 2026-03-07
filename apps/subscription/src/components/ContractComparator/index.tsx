@@ -94,6 +94,7 @@ export default function ContractComparator({
                 Comparer avec mon contrat
               </h2>
               <button
+                type="button"
                 onClick={handleClose}
                 className="w-9 h-9 rounded-full bg-surface-card border border-border/60 flex items-center justify-center hover:bg-surface-secondary transition-colors"
               >

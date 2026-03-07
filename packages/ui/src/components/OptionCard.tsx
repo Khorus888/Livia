@@ -41,6 +41,7 @@ function OptionCard({
 
   return (
     <button
+      type="button"
       onClick={handleClick}
       className={`group relative w-full flex items-center text-left p-5 sm:p-6 rounded-card border overflow-hidden
         transition-all duration-300 spring-spatial ${

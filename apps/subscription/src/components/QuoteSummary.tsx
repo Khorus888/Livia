@@ -120,6 +120,7 @@ function QuoteSummary() {
           <GemIcon slug={offer.slug} size={28} />
         </div>
         <button
+          type="button"
           onClick={scrollToGuarantees}
           className="text-[13px] sm:text-[14px] text-primary font-bold hover:underline"
         >

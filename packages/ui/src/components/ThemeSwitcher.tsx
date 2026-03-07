@@ -42,6 +42,7 @@ export default function ThemeSwitcher() {
 
   return (
     <button
+      type="button"
       onClick={toggle}
       aria-label={isDark ? "Passer en mode clair" : "Passer en mode sombre"}
       className="relative w-10 h-10 rounded-full flex items-center justify-center

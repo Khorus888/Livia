@@ -55,7 +55,7 @@ export function ExclusiveFeatures({
               {feat.subtitle}
             </p>
             {feat.videoLink && (
-              <button className="flex items-center gap-0.5 text-[12px] text-primary font-medium mt-0.5 hover:underline">
+              <button type="button" className="flex items-center gap-0.5 text-[12px] text-primary font-medium mt-0.5 hover:underline">
                 Voir l&apos;explication en vidéo
                 <span className="ml-0.5">▸</span>
               </button>

@@ -39,6 +39,7 @@ function OffersTable({ selectedSlug }: OffersTableProps) {
           Convertir les % en €
         </span>
         <button
+          type="button"
           onClick={() => setShowEuro(!showEuro)}
           className={`relative w-[40px] h-[22px] rounded-full transition-colors duration-200 shrink-0 ${
             showEuro ? "bg-primary" : "bg-surface-high"
@@ -123,7 +124,7 @@ function OffersTable({ selectedSlug }: OffersTableProps) {
 
         {/* Bouton */}
         <div className="mt-10 flex justify-center">
-          <button className="w-full sm:w-auto px-10 py-3.5 bg-primary-light text-primary text-[14px] font-semibold rounded-full hover:bg-primary hover:text-text-inverse transition-default">
+          <button type="button" className="w-full sm:w-auto px-10 py-3.5 bg-primary-light text-primary text-[14px] font-semibold rounded-full hover:bg-primary hover:text-text-inverse transition-default">
             Voir toutes les garanties
           </button>
         </div>

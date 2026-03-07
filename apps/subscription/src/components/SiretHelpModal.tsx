@@ -115,6 +115,7 @@ export default function SiretHelpModal({ open, onClose }: SiretHelpModalProps) {
           >
             <div className="p-6 sm:p-8">
               <button
+                type="button"
                 onClick={onClose}
                 className="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors"
                 aria-label="Fermer la modal"

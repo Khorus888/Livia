@@ -157,9 +157,9 @@ function ContractCard({
             <div className="px-4 sm:px-5 pb-5">
               {/* ── Summary bullets ── */}
               <div className="mb-4 pl-1">
-                {doc.summaryPoints.map((point) => (
+                {doc.summaryPoints.map((point, index) => (
                   <div
-                    key={`point-${point.slice(0, 20)}`}
+                    key={`point-${index}`}
                     className="flex items-start gap-2.5 py-1"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-[7px]" />
@@ -180,14 +180,14 @@ function ContractCard({
                   scrollbarColor: "var(--color-border) transparent",
                 }}
               >
-                {doc.sections.map((section) => (
-                  <div key={`section-${section.heading.slice(0, 20)}`}>
+                {doc.sections.map((section, sectionIndex) => (
+                  <div key={`section-${sectionIndex}`}>
                     <h4 className="text-[13px] font-bold text-text-primary mb-2">
                       {section.heading}
                     </h4>
-                    {section.paragraphs.map((para) => (
+                    {section.paragraphs.map((para, paraIndex) => (
                       <p
-                        key={`para-${para.slice(0, 20)}`}
+                        key={`section-${sectionIndex}-para-${paraIndex}`}
                         className="text-[12px] text-text-secondary leading-relaxed mb-2 last:mb-0"
                       >
                         {para}

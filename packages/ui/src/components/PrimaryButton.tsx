@@ -30,6 +30,7 @@ export default function PrimaryButton({
 
   return (
     <button
+      type="button"
       className={`${base} ${variants[variant]} ${fullWidth ? "w-full" : ""} ${className}`}
       disabled={disabled}
       {...props}

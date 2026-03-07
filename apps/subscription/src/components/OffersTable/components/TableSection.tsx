@@ -119,6 +119,7 @@ export function TableSection({
                 )}
                 {hasDetail && (
                   <button
+                    type="button"
                     onClick={() => onToggleExpand(rowKey)}
                     className="flex items-center gap-0.5 text-[12px] text-primary font-medium mt-1 hover:underline"
                   >

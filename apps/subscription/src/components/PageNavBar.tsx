@@ -18,6 +18,7 @@ export default function PageNavBar() {
     <>
       <nav className="flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4">
         <button
+          type="button"
           onClick={() => router.back()}
           className="w-10 h-10 sm:w-auto sm:h-auto flex items-center justify-center sm:justify-start gap-1.5 rounded-full bg-surface-card sm:bg-transparent border border-border/60 sm:border-0 hover:border-border-hover text-text-secondary hover:text-text-primary transition-all duration-200 sm:px-0 shrink-0"
         >

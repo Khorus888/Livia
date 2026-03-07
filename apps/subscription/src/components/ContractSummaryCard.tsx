@@ -64,11 +64,11 @@ export default function ContractSummaryCard({ rows }: ContractSummaryCardProps) 
           animate={{ height: "auto", opacity: 1 }}
           className="mt-4 pt-4 border-t border-border/30"
         >
-          <button className="flex items-center gap-2 text-[13px] text-primary font-bold hover:underline">
+          <button type="button" className="flex items-center gap-2 text-[13px] text-primary font-bold hover:underline">
             <Download size={14} />
             Télécharger les conditions générales (PDF)
           </button>
-          <button className="mt-2 flex items-center gap-2 text-[13px] text-primary font-bold hover:underline">
+          <button type="button" className="mt-2 flex items-center gap-2 text-[13px] text-primary font-bold hover:underline">
             <Download size={14} />
             Télécharger le tableau de garanties (PDF)
           </button>

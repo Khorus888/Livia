@@ -34,6 +34,7 @@ export default function StepLayout({
       <nav className="flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4">
         {showBack && (
           <button
+            type="button"
             onClick={handleBack}
             className="w-10 h-10 sm:w-auto sm:h-auto flex items-center justify-center sm:justify-start gap-1.5 rounded-full bg-surface-card sm:bg-transparent border border-border/60 sm:border-0 hover:border-border-hover text-text-secondary hover:text-text-primary transition-all duration-200 sm:px-0 shrink-0"
           >
@@ -82,7 +83,7 @@ export default function StepLayout({
 
       {/* ── Desktop: Advisor CTA (floating) — more expressive ── */}
       <div className="hidden lg:block fixed bottom-6 right-6 z-50">
-        <button className="group flex items-center gap-3.5 bg-surface-card hover:bg-surface-secondary text-text-primary pl-3 pr-5 py-3 rounded-full shadow-elevated border border-border/60 hover:border-primary/30 transition-all duration-300 hover:shadow-glow btn-expressive">
+        <button type="button" className="group flex items-center gap-3.5 bg-surface-card hover:bg-surface-secondary text-text-primary pl-3 pr-5 py-3 rounded-full shadow-elevated border border-border/60 hover:border-primary/30 transition-all duration-300 hover:shadow-glow btn-expressive">
           <div className="relative">
             <div className="w-11 h-11 shape-squircle bg-primary-light flex items-center justify-center text-primary text-[15px] font-bold">
               A
