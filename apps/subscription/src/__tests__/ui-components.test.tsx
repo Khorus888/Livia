@@ -266,7 +266,7 @@ describe("InfoCallout", () => {
     );
     render(
       <InfoCallout
-        icon={MockIcon as any}
+        icon={MockIcon as React.ComponentType<{ size?: number; className?: string }>}
         title="Important"
         description="Détail de l'info"
       />

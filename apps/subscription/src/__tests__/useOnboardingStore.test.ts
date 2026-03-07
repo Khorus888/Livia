@@ -331,7 +331,6 @@ describe("useOnboardingStore — Hydration flag", () => {
   });
 
   it("should toggle _hydrated flag correctly", () => {
-    const store = useOnboardingStore.getState();
     const initial = useOnboardingStore.getState()._hydrated;
     useOnboardingStore.getState()._setHydrated(!initial);
     expect(useOnboardingStore.getState()._hydrated).toBe(!initial);
