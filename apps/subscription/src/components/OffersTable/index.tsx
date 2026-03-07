@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import {
   tableSections,
   exclusiveFeatures,
@@ -16,7 +16,7 @@ interface OffersTableProps {
   selectedSlug: OfferSlug;
 }
 
-export default function OffersTable({ selectedSlug }: OffersTableProps) {
+function OffersTable({ selectedSlug }: OffersTableProps) {
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [showEuro, setShowEuro] = useState(true);
 
@@ -131,3 +131,5 @@ export default function OffersTable({ selectedSlug }: OffersTableProps) {
     </section>
   );
 }
+
+export default memo(OffersTable);

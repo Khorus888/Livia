@@ -1,9 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { memo } from "react";
 import { Offer } from "@/lib/offersData";
 import { Sparkles, Check, ArrowRight } from "lucide-react";
-import Gem3D from "../../Gem3D";
 import { AnimatedPrice, MotionButton } from "@livia/ui";
+
+const Gem3D = dynamic(() => import("../../Gem3D"), { ssr: false });
 
 interface HeroCardProps {
   offer: Offer;
@@ -16,7 +19,7 @@ interface HeroCardProps {
   children?: React.ReactNode;
 }
 
-export function HeroCard({
+function HeroCard({
   offer,
   age,
   isSolo,
@@ -138,3 +141,5 @@ export function HeroCard({
     </div>
   );
 }
+
+export default memo(HeroCard);

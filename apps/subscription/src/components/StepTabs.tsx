@@ -54,13 +54,13 @@ export default function StepTabs() {
 
   return (
     <div className="flex items-center gap-1 sm:gap-1.5">
-      {allSteps.map((step, i) => {
-        const isActive = i === activeIdx;
-        const isCompleted = i < activeIdx;
+      {allSteps.map((step) => {
+        const isActive = step.label === allSteps[activeIdx]?.label;
+        const isCompleted = allSteps.indexOf(step) < activeIdx;
 
         return (
           <span
-            key={i}
+            key={step.label}
             className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-[13px] font-bold cursor-default select-none transition-all duration-300 inline-flex items-center gap-1.5 ${
               isActive
                 ? "bg-primary text-text-inverse shadow-sm"

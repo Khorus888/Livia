@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import {
   Smartphone,
@@ -11,7 +12,8 @@ import {
 } from "lucide-react";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
 import { offers } from "@/lib/offersData";
-import Gem3D from "@/components/Gem3D";
+
+const Gem3D = dynamic(() => import("@/components/Gem3D"), { ssr: false });
 
 /* ══════════════════════════════════════════════
    APP DOWNLOAD — Page liens + QR codes

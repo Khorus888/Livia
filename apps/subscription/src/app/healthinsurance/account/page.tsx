@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion } from "framer-motion";
 import { ArrowRight, LogIn } from "lucide-react";
+import { useShallow } from "zustand/react/shallow";
 import StepLayout from "@/components/StepLayout";
 import { MotionButton, StepHeading, TextInput } from "@livia/ui";
 import { PhoneFieldInput } from "@livia/ui/inputs";
@@ -38,14 +39,19 @@ type FormData = z.infer<typeof schema>;
    ══════════════════════════════════════════════ */
 export default function AccountPage() {
   const router = useRouter();
-  const email = useOnboardingStore((s) => s.email);
-  const phone = useOnboardingStore((s) => s.phone);
-  const firstName = useOnboardingStore((s) => s.firstName);
-  const lastName = useOnboardingStore((s) => s.lastName);
-  const setEmail = useOnboardingStore((s) => s.setEmail);
-  const setPhone = useOnboardingStore((s) => s.setPhone);
-  const setFirstName = useOnboardingStore((s) => s.setFirstName);
-  const setLastName = useOnboardingStore((s) => s.setLastName);
+  const { email, phone, firstName, lastName, setEmail, setPhone, setFirstName, setLastName } =
+    useOnboardingStore(
+      useShallow((state) => ({
+        email: state.email,
+        phone: state.phone,
+        firstName: state.firstName,
+        lastName: state.lastName,
+        setEmail: state.setEmail,
+        setPhone: state.setPhone,
+        setFirstName: state.setFirstName,
+        setLastName: state.setLastName,
+      }))
+    );
 
   const {
     register,

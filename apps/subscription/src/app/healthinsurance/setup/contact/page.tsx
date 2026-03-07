@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useShallow } from "zustand/react/shallow";
 import StepLayout from "@/components/StepLayout";
 import { PrimaryButton, StepHeading, TextInput } from "@livia/ui";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
@@ -23,10 +24,14 @@ type FormData = z.infer<typeof schema>;
 
 export default function ContactStep() {
   const router = useRouter();
-  const email = useOnboardingStore((s) => s.email);
-  const phone = useOnboardingStore((s) => s.phone);
-  const setEmail = useOnboardingStore((s) => s.setEmail);
-  const setPhone = useOnboardingStore((s) => s.setPhone);
+  const { email, phone, setEmail, setPhone } = useOnboardingStore(
+    useShallow((state) => ({
+      email: state.email,
+      phone: state.phone,
+      setEmail: state.setEmail,
+      setPhone: state.setPhone,
+    }))
+  );
 
   const {
     register,

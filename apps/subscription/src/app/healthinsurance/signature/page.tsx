@@ -13,6 +13,7 @@ import SignatureConfirmation from "@/components/SignatureConfirmation";
 import StepTabs from "@/components/StepTabs";
 import StepProgressBar from "@/components/StepProgressBar";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
+import { useShallow } from "zustand/react/shallow";
 import { offers } from "@/lib/offersData";
 import { buildContractDocuments } from "@/lib/contractContent";
 
@@ -47,17 +48,33 @@ const slideTransition = {
    ══════════════════════════════════════════════ */
 export default function SignaturePage() {
   const router = useRouter();
-  const selectedOffer = useOnboardingStore((s) => s.selectedOffer);
-  const firstName = useOnboardingStore((s) => s.firstName);
-  const lastName = useOnboardingStore((s) => s.lastName);
-  const phone = useOnboardingStore((s) => s.phone);
-  const contractStartDate = useOnboardingStore((s) => s.contractStartDate);
-  const cancelCurrentContract = useOnboardingStore((s) => s.cancelCurrentContract);
-  const siret = useOnboardingStore((s) => s.siret);
-  const iban = useOnboardingStore((s) => s.iban);
-  const address = useOnboardingStore((s) => s.address);
-  const addressPostcode = useOnboardingStore((s) => s.addressPostcode);
-  const addressCity = useOnboardingStore((s) => s.addressCity);
+  const {
+    selectedOffer,
+    firstName,
+    lastName,
+    phone,
+    contractStartDate,
+    cancelCurrentContract,
+    siret,
+    iban,
+    address,
+    addressPostcode,
+    addressCity,
+  } = useOnboardingStore(
+    useShallow((state) => ({
+      selectedOffer: state.selectedOffer,
+      firstName: state.firstName,
+      lastName: state.lastName,
+      phone: state.phone,
+      contractStartDate: state.contractStartDate,
+      cancelCurrentContract: state.cancelCurrentContract,
+      siret: state.siret,
+      iban: state.iban,
+      address: state.address,
+      addressPostcode: state.addressPostcode,
+      addressCity: state.addressCity,
+    }))
+  );
 
   const offer = offers.find((o) => o.slug === selectedOffer) ?? offers[1];
 

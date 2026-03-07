@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { Offer } from "@/lib/offersData";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
 import {
@@ -9,8 +10,7 @@ import {
   type DynamicBenefit,
 } from "@/lib/dynamicBenefits";
 import { M3ExpressiveLoader } from "@livia/ui";
-import { AnalysisLoader } from "./components/AnalysisLoader";
-import { HeroCard } from "./components/HeroCard";
+import HeroCard from "./components/HeroCard";
 import { BenefitsList } from "./components/BenefitsList";
 
 interface OfferAutoChoiceProps {
@@ -18,9 +18,6 @@ interface OfferAutoChoiceProps {
   onChoose: () => void;
   onSeeGuarantees: () => void;
 }
-
-/* ── Legacy Loader — kept as backup (switch USE_M3_LOADER to false) ── */
-const USE_M3_LOADER = true;
 
 export default function OfferAutoChoice({
   offer,
@@ -30,14 +27,19 @@ export default function OfferAutoChoice({
   const [isLoading, setIsLoading] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
 
-  const age = useOnboardingStore((s) => s.age);
-  const coverPartner = useOnboardingStore((s) => s.coverPartner);
-  const coverChildren = useOnboardingStore((s) => s.coverChildren);
-  const visionNeed = useOnboardingStore((s) => s.visionNeed);
-  const dentalNeed = useOnboardingStore((s) => s.dentalNeed);
-  const hospitalNeed = useOnboardingStore((s) => s.hospitalNeed);
-  const doctorUsage = useOnboardingStore((s) => s.doctorUsage);
-  const alternativeMedicine = useOnboardingStore((s) => s.alternativeMedicine);
+  const { age, coverPartner, coverChildren, visionNeed, dentalNeed, hospitalNeed, doctorUsage, alternativeMedicine } =
+    useOnboardingStore(
+      useShallow((state) => ({
+        age: state.age,
+        coverPartner: state.coverPartner,
+        coverChildren: state.coverChildren,
+        visionNeed: state.visionNeed,
+        dentalNeed: state.dentalNeed,
+        hospitalNeed: state.hospitalNeed,
+        doctorUsage: state.doctorUsage,
+        alternativeMedicine: state.alternativeMedicine,
+      }))
+    );
 
   const isSolo = coverPartner !== "yes" && coverChildren === "no";
   const hasPartner = coverPartner === "yes";
@@ -61,18 +63,15 @@ export default function OfferAutoChoice({
   }, []);
 
   if (isLoading) {
-    if (USE_M3_LOADER) {
-      return (
-        <section className="w-full">
-          <div className="bg-surface-card rounded-card border border-border overflow-hidden p-8 sm:p-12">
-            <div className="py-10 sm:py-16">
-              <M3ExpressiveLoader onDone={handleLoaderDone} size={80} />
-            </div>
+    return (
+      <section className="w-full">
+        <div className="bg-surface-card rounded-card border border-border overflow-hidden p-8 sm:p-12">
+          <div className="py-10 sm:py-16">
+            <M3ExpressiveLoader onDone={handleLoaderDone} size={80} />
           </div>
-        </section>
-      );
-    }
-    return <AnalysisLoader onDone={handleLoaderDone} />;
+        </div>
+      </section>
+    );
   }
 
   return (

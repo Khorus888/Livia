@@ -18,11 +18,11 @@ export function BenefitsList({ benefits, hasProfile }: BenefitsListProps) {
       </p>
 
       <ul className="flex flex-col gap-4">
-        {benefits.map((b, i) => (
+        {benefits.map((b, idx) => (
           <li
-            key={i}
+            key={b.label}
             className="flex items-start gap-3.5 animate-expressive-in"
-            style={{ animationDelay: `${0.15 + i * 0.1}s` }}
+            style={{ animationDelay: `${0.15 + idx * 0.1}s` }}
           >
             <span
               className={`shrink-0 w-9 h-9 shape-squircle flex items-center justify-center text-[14px] ${b.bgColor} transition-all duration-300 hover:scale-110 spring-spatial`}

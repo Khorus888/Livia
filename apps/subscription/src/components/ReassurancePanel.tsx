@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, ReactNode } from "react";
+import { memo, useState, ReactNode } from "react";
 import {
   Users,
   Bot,
@@ -65,8 +65,8 @@ function AccordionSection({
         }`}
       >
         <ul className="px-5 pb-5 space-y-5">
-          {items.map((item, i) => (
-            <li key={i} className="flex gap-3.5">
+          {items.map((item) => (
+            <li key={item.title} className="flex gap-3.5">
               <div className="w-9 h-9 rounded-[12px] bg-primary-light text-primary flex items-center justify-center shrink-0 mt-0.5">
                 {item.icon}
               </div>
@@ -164,7 +164,7 @@ const services: AccordionItem[] = [
   },
 ];
 
-export default function ReassurancePanel() {
+function ReassurancePanel() {
   return (
     <div className="w-full max-w-[420px] pt-4 space-y-5">
       {/* Titre principal — more expressive */}
@@ -192,8 +192,8 @@ export default function ReassurancePanel() {
       {/* Badge note — M3 Expressive tonal container */}
       <div className="flex items-center gap-3 bg-surface-card border border-border/60 px-5 py-3.5 rounded-card w-fit shadow-card">
         <div className="flex text-[var(--color-star)] gap-0.5">
-          {[...Array(5)].map((_, i) => (
-            <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
+          {[...Array(5)].map((_, idx) => (
+            <Star key={`star-${idx}`} size={16} fill="currentColor" strokeWidth={0} />
           ))}
         </div>
         <p className="text-[13px] text-text-primary font-medium">
@@ -204,3 +204,5 @@ export default function ReassurancePanel() {
     </div>
   );
 }
+
+export default memo(ReassurancePanel);

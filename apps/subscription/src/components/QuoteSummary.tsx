@@ -1,7 +1,9 @@
 "use client";
 
+import { memo } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
+import { useShallow } from "zustand/react/shallow";
 import { offers } from "@/lib/offersData";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
 import GemIcon from "@/components/GemIcon";
@@ -75,12 +77,16 @@ function QuoteRow({
 }
 
 /* ── Composant principal ── */
-export default function QuoteSummary() {
+function QuoteSummary() {
   const router = useRouter();
-  const age = useOnboardingStore((s) => s.age);
-  const coverPartner = useOnboardingStore((s) => s.coverPartner);
-  const coverChildren = useOnboardingStore((s) => s.coverChildren);
-  const selectedOffer = useOnboardingStore((s) => s.selectedOffer);
+  const { age, coverPartner, coverChildren, selectedOffer } = useOnboardingStore(
+    useShallow((state) => ({
+      age: state.age,
+      coverPartner: state.coverPartner,
+      coverChildren: state.coverChildren,
+      selectedOffer: state.selectedOffer,
+    }))
+  );
 
   const offer = offers.find((o) => o.slug === selectedOffer) ?? offers[1];
 
@@ -151,9 +157,9 @@ export default function QuoteSummary() {
           </span>
         </div>
         <div className="mt-3 text-right">
-          {lines.map((line, i) => (
+          {lines.map((line) => (
             <p
-              key={i}
+              key={`line-${line.slice(0, 20)}`}
               className="text-[12px] sm:text-[13px] text-text-secondary leading-relaxed"
             >
               {line}
@@ -164,3 +170,5 @@ export default function QuoteSummary() {
     </div>
   );
 }
+
+export default memo(QuoteSummary);

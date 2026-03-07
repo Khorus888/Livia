@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { motion, useAnimation, useInView } from "framer-motion";
 
 /* ══════════════════════════════════════════════
    M3 Expressive Loading Indicator — "Spin & Morph"
@@ -64,6 +64,10 @@ export default function M3ExpressiveLoader({
   const [internalProgress, setInternalProgress] = useState(0);
   const progress = externalProgress ?? internalProgress;
 
+  /* ── Viewport guard refs ── */
+  const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { once: false });
+
   /* ── Cumulative rotation target (360° per cycle) ── */
   const cycleRef = useRef(0);
   const controls = useAnimation();
@@ -103,6 +107,11 @@ export default function M3ExpressiveLoader({
   }, [controls]);
 
   useEffect(() => {
+    if (!isInView) {
+      cancelledRef.current = true;
+      return;
+    }
+
     cancelledRef.current = false;
     const timeout = setTimeout(() => runCycle(), 200);
     return () => {
@@ -110,7 +119,7 @@ export default function M3ExpressiveLoader({
       clearTimeout(timeout);
       clearTimeout(pauseTimerRef.current);
     };
-  }, [runCycle]);
+  }, [runCycle, isInView]);
 
   /* ── Auto-progress if no external progress ── */
   useEffect(() => {
@@ -132,7 +141,7 @@ export default function M3ExpressiveLoader({
   const shape = SHAPES[shapeIdx];
 
   return (
-    <div className="flex flex-col items-center justify-center gap-6">
+    <div className="flex flex-col items-center justify-center gap-6" ref={containerRef}>
       {/* ── Circular container ── */}
       <motion.div
         className="relative flex items-center justify-center rounded-full overflow-hidden"
@@ -141,11 +150,11 @@ export default function M3ExpressiveLoader({
           height: size,
           background: "var(--color-surface-container)",
         }}
-        /* Subtle container breathing */
-        animate={{ scale: [1, 1.05, 1] }}
+        /* Subtle container breathing — only animate when in view */
+        animate={isInView ? { scale: [1, 1.05, 1] } : { scale: 1 }}
         transition={{
           duration: 2.4,
-          repeat: Infinity,
+          repeat: isInView ? Infinity : 0,
           ease: "easeInOut",
         }}
       >
@@ -206,7 +215,7 @@ export default function M3ExpressiveLoader({
               mass: 0.5,
             }}
           >
-            {/* Shimmer */}
+            {/* Shimmer — only animate when in view */}
             <motion.div
               className="absolute inset-0"
               style={{
@@ -214,10 +223,10 @@ export default function M3ExpressiveLoader({
                   "linear-gradient(90deg, transparent 0%, var(--color-shimmer-lo) 50%, transparent 100%)",
                 width: "40%",
               }}
-              animate={{ x: ["-100%", "350%"] }}
+              animate={isInView ? { x: ["-100%", "350%"] } : { x: "-100%" }}
               transition={{
                 duration: 1.4,
-                repeat: Infinity,
+                repeat: isInView ? Infinity : 0,
                 ease: "linear",
               }}
             />

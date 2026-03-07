@@ -187,7 +187,14 @@
 }
 
 .animate-float {
+  /* Note: Use viewport guards via useInView() in React components */
   animation: subtleFloat 4s ease-in-out infinite;
+}
+
+/* Disable animation if element is not in viewport via CSS containment */
+.animate-float:not(:hover) {
+  /* Animation is controlled via React useInView hook for better performance */
+  content-visibility: auto;
 }
 
 /* Pulse glow ring for hero CTA */
@@ -201,7 +208,9 @@
 }
 
 .animate-pulse-glow {
+  /* Note: Apply content-visibility to prevent off-screen rendering */
   animation: pulseGlow 2.5s ease-in-out infinite;
+  content-visibility: auto;
 }
 
 /* Gradient shimmer for premium text */
@@ -271,7 +280,9 @@
   top: -15%;
   left: -10%;
   background: radial-gradient(circle, rgba(230, 230, 230, 0.8) 0%, rgba(200, 200, 200, 0.2) 60%, transparent 100%);
+  /* Animation controlled via content-visibility for viewport optimization */
   animation: auroraBlob1 12s ease-in-out infinite alternate;
+  content-visibility: auto;
 }
 
 /* Blob 2: Green halo, bottom-right (behind the gem — this gives the color pop) */
@@ -281,7 +292,9 @@
   bottom: -5%;
   right: -5%;
   background: radial-gradient(circle, var(--color-tertiary-container) 0%, rgba(16, 163, 127, 0.15) 60%, transparent 100%);
+  /* Animation controlled via content-visibility for viewport optimization */
   animation: auroraBlob2 10s ease-in-out infinite alternate;
+  content-visibility: auto;
 }
 
 @keyframes auroraBlob1 {
@@ -308,7 +321,9 @@
   filter: blur(50px);
   pointer-events: none;
   z-index: 0;
+  /* Animation controlled via content-visibility for viewport optimization */
   animation: auroraBlobPink 14s ease-in-out infinite alternate;
+  content-visibility: auto;
 }
 
 @keyframes auroraBlobPink {

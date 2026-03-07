@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef, ReactNode } from "react";
+import { memo, useState, useCallback, useRef, ReactNode } from "react";
 import { CircleCheck } from "lucide-react";
 
 interface OptionCardProps {
@@ -12,7 +12,7 @@ interface OptionCardProps {
   navigateDelay?: number;
 }
 
-export default function OptionCard({
+function OptionCard({
   label,
   description,
   icon,
@@ -106,3 +106,5 @@ export default function OptionCard({
     </button>
   );
 }
+
+export default memo(OptionCard);

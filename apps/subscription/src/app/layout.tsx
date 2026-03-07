@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Dancing_Script } from "next/font/google";
 import "./globals.css";
 
-/*
- * TODO (production): migrate to next/font/google for self-hosted fonts:
- *
- *   import { Inter, Dancing_Script } from "next/font/google";
- *   const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
- *   const dancingScript = Dancing_Script({ subsets: ["latin"], display: "swap",
- *     variable: "--font-dancing", weight: ["400","500","600","700"] });
- *
- * Then add `${inter.variable} ${dancingScript.variable}` to <html className>
- * and update tokens.css: --font-family: var(--font-inter), …
- * This requires network access at build time (unavailable in current CI env).
- */
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+});
+
+const dancingScript = Dancing_Script({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-dancing",
+  weight: ["400", "500", "600", "700"],
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -61,14 +63,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" suppressHydrationWarning className={`${inter.variable} ${dancingScript.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         {/* Prevent flash of wrong theme */}
         <script
           dangerouslySetInnerHTML={{

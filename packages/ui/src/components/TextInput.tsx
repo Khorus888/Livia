@@ -1,6 +1,6 @@
 "use client";
 
-import { InputHTMLAttributes, forwardRef } from "react";
+import { InputHTMLAttributes, forwardRef, useId } from "react";
 import AnimatedCheck from "./AnimatedCheck";
 
 interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -20,13 +20,15 @@ interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
    ══════════════════════════════════════════════ */
 const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
   ({ label, suffix, error, valid = false, className = "", ...props }, ref) => {
+    const id = useId();
+    const inputId = props.id || id;
     const hasError = !!error;
     const showCheck = !suffix && !hasError && valid;
 
     return (
       <div className="w-full" {...(hasError ? { "data-field-error": "" } : {})}>
         {label && (
-          <label className="block text-[13px] font-medium text-text-primary mb-1.5">
+          <label htmlFor={inputId} className="block text-[13px] font-medium text-text-primary mb-1.5">
             {label}
             {props.required && <span className="text-error ml-0.5">*</span>}
           </label>
@@ -42,6 +44,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           <div className="relative">
             <input
               ref={ref}
+              id={inputId}
               className={`w-full px-5 py-3.5 text-[16px] text-text-primary placeholder:text-text-tertiary bg-surface-card transition-default focus:outline-none ${
                 hasError
                   ? "rounded-[12px] border-0 focus:ring-2 focus:ring-error/20"

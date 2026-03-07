@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 import { OfferSlug } from "@/lib/offersData";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 
 interface Gem3DProps {
   slug: OfferSlug;
@@ -92,6 +92,10 @@ function useGemColors(slug: OfferSlug) {
 
 /* ── Float animation (3.5s loop, gentle Y oscillation) ── */
 const floatVariants = {
+  initial: {
+    y: 0,
+    rotate: 0,
+  },
   animate: {
     y: [0, -5, 0],
     rotate: [0, 0.8, 0],
@@ -109,6 +113,8 @@ const Gem3D = React.memo(function Gem3D({
   className = "",
   interactive = false,
 }: Gem3DProps) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: false });
   const t = useGemColors(slug);
   const s = size;
   const uid = `g3d-${slug}-${size}`;
@@ -118,10 +124,11 @@ const Gem3D = React.memo(function Gem3D({
 
   return (
     <motion.span
+      ref={ref}
       className={`relative inline-flex items-center justify-center shrink-0 ${className}`}
       style={{ width: s, height: s }}
       variants={floatVariants}
-      animate="animate"
+      animate={isInView ? "animate" : "initial"}
       whileHover={interactive ? { scale: 1.08 } : undefined}
       transition={{ type: "spring", stiffness: 400, damping: 20 }}
     >

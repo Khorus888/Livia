@@ -6,6 +6,7 @@ import {
   useEffect,
   useCallback,
   useMemo,
+  useId,
 } from "react";
 import "react-international-phone/style.css";
 import { COUNTRIES, PREFERRED, stripToLocal, formatLocal } from "./hooks/usePhoneFormat";
@@ -43,6 +44,7 @@ export default function PhoneFieldInput({
   disabled = false,
   placeholder = "6 12 34 56 78",
 }: PhoneFieldInputProps) {
+  const id = useId();
   const hasError = !!error;
   const showCheck = !hasError && valid;
 
@@ -172,7 +174,7 @@ export default function PhoneFieldInput({
   return (
     <div className="w-full" ref={containerRef}>
       {label && (
-        <label className="block text-[13px] font-medium text-[var(--color-text-primary)] mb-1.5">
+        <label htmlFor={id} className="block text-[13px] font-medium text-[var(--color-text-primary)] mb-1.5">
           {label}
           {required && <span className="text-[var(--color-error)] ml-0.5">*</span>}
         </label>
@@ -203,6 +205,7 @@ export default function PhoneFieldInput({
           {/* ── Phone input (local number only) ── */}
           <input
             ref={inputRef}
+            id={id}
             type="tel"
             inputMode="tel"
             autoComplete="tel"

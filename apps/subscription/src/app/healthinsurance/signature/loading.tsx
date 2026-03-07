@@ -19,8 +19,8 @@ export default function SignatureLoading() {
         <div className="flex gap-4">
           {/* Sidebar */}
           <div className="hidden sm:flex flex-col gap-3 w-48">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className={`${shimmer} h-12`} />
+            {[1, 2, 3, 4].map((num) => (
+              <div key={`sidebar-${num}`} className={`${shimmer} h-12`} />
             ))}
           </div>
           {/* Content area */}
@@ -29,8 +29,8 @@ export default function SignatureLoading() {
 
         {/* Checkboxes */}
         <div className="space-y-3">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className={`${shimmer} h-12`} />
+          {[1, 2, 3].map((num) => (
+            <div key={`checkbox-${num}`} className={`${shimmer} h-12`} />
           ))}
         </div>
 

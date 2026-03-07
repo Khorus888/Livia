@@ -1,5 +1,7 @@
 "use client";
 
+import { memo } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { Offer, OfferSlug } from "@/lib/offersData";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
 import { Check, Star } from "lucide-react";
@@ -26,14 +28,18 @@ const priceColor: Record<OfferSlug, string> = {
   saphir: "text-[var(--color-gem-saphir-price)]",
 };
 
-export default function OffersShow({
+function OffersShow({
   offers,
   selectedSlug,
   onSelect,
 }: OffersShowProps) {
-  const coverPartner = useOnboardingStore((s) => s.coverPartner);
-  const coverChildren = useOnboardingStore((s) => s.coverChildren);
-  const age = useOnboardingStore((s) => s.age);
+  const { coverPartner, coverChildren, age } = useOnboardingStore(
+    useShallow((state) => ({
+      coverPartner: state.coverPartner,
+      coverChildren: state.coverChildren,
+      age: state.age,
+    }))
+  );
 
   const hasPartner = coverPartner === "yes";
   const childrenCount =
@@ -163,3 +169,5 @@ export default function OffersShow({
     </section>
   );
 }
+
+export default memo(OffersShow);

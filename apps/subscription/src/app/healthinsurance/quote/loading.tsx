@@ -26,9 +26,9 @@ export default function QuoteLoading() {
 
             {/* Quote rows */}
             <div className="space-y-0">
-              {[1, 2, 3, 4].map((i) => (
+              {[1, 2, 3, 4].map((num) => (
                 <div
-                  key={i}
+                  key={`quote-row-${num}`}
                   className="flex items-center justify-between py-4 border-b border-border/30"
                 >
                   <div className={`${shimmer} h-4 w-24`} />

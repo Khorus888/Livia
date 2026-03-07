@@ -27,6 +27,9 @@ export const SuggestionsList: React.FC<SuggestionsListProps> = ({
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.15 }}
           className="absolute left-0 right-0 mt-2 z-50 bg-surface-card border border-border rounded-xl shadow-elevated overflow-hidden"
+          role="region"
+          aria-live="polite"
+          aria-label="Résultats de suggestions d'adresse"
         >
           <ul
             id="address-suggestions-listbox"

@@ -156,11 +156,11 @@ export default function PinInput({
           : { type: "spring", stiffness: 300, damping: 20 }
       }
     >
-      {values.map((val, i) => (
+      {values.map((val, idx) => (
         <motion.input
-          key={i}
+          key={`pin-${idx}`}
           ref={(el) => {
-            inputsRef.current[i] = el;
+            inputsRef.current[idx] = el;
           }}
           type="tel"
           inputMode="numeric"
@@ -168,8 +168,8 @@ export default function PinInput({
           value={val}
           disabled={disabled}
           autoComplete="one-time-code"
-          onChange={(e) => handleChange(i, e.target.value)}
-          onKeyDown={(e) => handleKeyDown(i, e)}
+          onChange={(e) => handleChange(idx, e.target.value)}
+          onKeyDown={(e) => handleKeyDown(idx, e)}
           onPaste={handlePaste}
           onFocus={(e) => e.target.select()}
           className={`w-12 h-14 sm:w-14 sm:h-16 text-center text-[22px] sm:text-[26px] font-bold rounded-2xl bg-surface-card transition-all duration-200 focus:outline-none ${

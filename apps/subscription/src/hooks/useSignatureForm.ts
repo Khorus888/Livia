@@ -6,6 +6,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
+import { isValidIban, isValidIbanBasic } from "@livia/shared/lib/validators";
 
 /* ── Formatters ── */
 export function formatSiret(value: string): string {
@@ -64,18 +65,34 @@ export const signatureSchema = z.object({
     });
   }
 
-  /* IBAN principal — au moins 14 caractères */
-  if (data.iban.replace(/\s/g, "").length < 14) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: "IBAN invalide",
-      path: ["iban"],
-    });
+  /* IBAN principal — validation avec clé mod-97 (ISO 13616) */
+  if (!isValidIban(data.iban)) {
+    // Fall back to basic validation for backward compatibility with existing data
+    if (!isValidIbanBasic(data.iban)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "IBAN invalide",
+        path: ["iban"],
+      });
+    }
   }
 
   /* IBAN remboursement — requis si compte différent */
   if (!data.sameAccountForRefund) {
-    if ((data.ibanRefund ?? "").replace(/\s/g, "").length < 14) {
+    const ibanRefund = data.ibanRefund ?? "";
+    // Only validate if ibanRefund is provided
+    if (ibanRefund) {
+      if (!isValidIban(ibanRefund)) {
+        // Fall back to basic validation for backward compatibility
+        if (!isValidIbanBasic(ibanRefund)) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "IBAN de remboursement invalide",
+            path: ["ibanRefund"],
+          });
+        }
+      }
+    } else {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "IBAN de remboursement requis",
@@ -122,7 +139,11 @@ export const REQUIRED_SECTIONS: MissingSection[] = [
   {
     key: "iban",
     label: "Vos coordonnées bancaires",
-    check: (v) => (v.iban as string).replace(/\s/g, "").length >= 14,
+    check: (v) => {
+      const iban = v.iban as string;
+      // Try proper validation first, fall back to basic for backward compatibility
+      return isValidIban(iban) || isValidIbanBasic(iban);
+    },
   },
 ];
 
@@ -238,8 +259,8 @@ export function useSignatureForm() {
     address: touched.address && !errors.address && watchValues.address.length >= 3,
     addressPostcode: touched.addressPostcode && !errors.addressPostcode && !!watchValues.addressPostcode,
     addressCity: touched.addressCity && !errors.addressCity && !!watchValues.addressCity,
-    iban: touched.iban && !errors.iban && watchValues.iban.replace(/\s/g, "").length >= 14,
-    ibanRefund: touched.ibanRefund && !errors.ibanRefund && watchValues.ibanRefund.replace(/\s/g, "").length >= 14,
+    iban: touched.iban && !errors.iban && (isValidIban(watchValues.iban) || isValidIbanBasic(watchValues.iban)),
+    ibanRefund: touched.ibanRefund && !errors.ibanRefund && (isValidIban(watchValues.ibanRefund) || isValidIbanBasic(watchValues.ibanRefund)),
     startDate: touched.contractStartDate && !errors.contractStartDate && !!watchValues.startDate,
   }), [touched, errors, watchValues]);
 

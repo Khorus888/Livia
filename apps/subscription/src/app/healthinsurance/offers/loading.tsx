@@ -14,8 +14,8 @@ export default function OffersLoading() {
 
         {/* OffersShow — 3 cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className={`${shimmer} h-80`} />
+          {[1, 2, 3].map((num) => (
+            <div key={`offer-card-${num}`} className={`${shimmer} h-80`} />
           ))}
         </div>
 

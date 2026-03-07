@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef, type ReactNode } from "react";
+import { useState, useCallback, useRef, type ReactNode, useId } from "react";
 import { motion, AnimatePresence, useMotionValue, animate } from "framer-motion";
 
 /* ══════════════════════════════════════════════
@@ -29,6 +29,7 @@ export default function ExpressiveCheckbox({
   label,
   children,
 }: ExpressiveCheckboxProps) {
+  const labelId = useId();
   const [justChecked, setJustChecked] = useState(false);
   const pathLength = useMotionValue(checked ? 1 : 0);
   const timerRef = useRef<ReturnType<typeof setTimeout>>();
@@ -53,7 +54,7 @@ export default function ExpressiveCheckbox({
   }, [checked, onChange, pathLength]);
 
   const labelContent = children ?? (
-    <span className="text-[13px] text-text-primary leading-relaxed font-medium">
+    <span id={labelId} className="text-[13px] text-text-primary leading-relaxed font-medium">
       {label}
     </span>
   );
@@ -63,6 +64,7 @@ export default function ExpressiveCheckbox({
       type="button"
       role="checkbox"
       aria-checked={checked}
+      aria-labelledby={labelId}
       onClick={handleToggle}
       className="group/cb flex items-start gap-3 text-left w-full"
     >
@@ -130,9 +132,9 @@ export default function ExpressiveCheckbox({
                 { x: -7, y: 10, delay: 0.06, size: 3 },
                 { x: 10, y: 8, delay: 0.04, size: 4 },
                 { x: 0, y: -12, delay: 0.02, size: 3 },
-              ].map((dot, i) => (
+              ].map((dot) => (
                 <motion.span
-                  key={i}
+                  key={`dot-${dot.delay}-${dot.x}`}
                   className="absolute top-1/2 left-1/2 rounded-full bg-primary"
                   style={{ width: dot.size, height: dot.size }}
                   initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}

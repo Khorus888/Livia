@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
+import { useRef, useEffect } from "react";
 
 interface SiretHelpModalProps {
   open: boolean;
@@ -27,8 +28,67 @@ const INFO_BLOCKS = [
 
 /**
  * Panneau latéral d'aide pour trouver son numéro SIRET.
+ * Includes focus trap and keyboard navigation (Tab, Escape).
  */
 export default function SiretHelpModal({ open, onClose }: SiretHelpModalProps) {
+  const modalRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+
+  /* ── Focus trap and keyboard handling ── */
+  useEffect(() => {
+    if (!open) return;
+
+    // Store the element that triggered the modal so we can restore focus when closing
+    triggerRef.current = document.activeElement as HTMLElement;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Close modal on Escape
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      // Focus trap for Tab key
+      if (e.key === "Tab" && modalRef.current) {
+        const focusableElements = modalRef.current.querySelectorAll(
+          'button, a, [tabindex]:not([tabindex="-1"])'
+        );
+
+        if (focusableElements.length === 0) return;
+
+        const focusableArray = Array.from(focusableElements) as HTMLElement[];
+        const currentElement = document.activeElement as HTMLElement;
+        const currentIndex = focusableArray.indexOf(currentElement);
+
+        let nextIndex: number;
+        if (e.shiftKey) {
+          // Shift+Tab: go to previous element
+          nextIndex = currentIndex <= 0 ? focusableArray.length - 1 : currentIndex - 1;
+        } else {
+          // Tab: go to next element
+          nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % focusableArray.length;
+        }
+
+        e.preventDefault();
+        focusableArray[nextIndex].focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open, onClose]);
+
+  /* ── Restore focus when modal closes ── */
+  useEffect(() => {
+    if (!open && triggerRef.current) {
+      triggerRef.current.focus();
+    }
+  }, [open]);
+
   return (
     <AnimatePresence>
       {open && (
@@ -43,21 +103,26 @@ export default function SiretHelpModal({ open, onClose }: SiretHelpModalProps) {
           />
 
           <motion.div
+            ref={modalRef}
             initial={{ opacity: 0, x: 80 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 80 }}
             transition={spring}
             className="fixed top-0 right-0 h-full w-full max-w-md bg-surface z-50 shadow-panel overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
           >
             <div className="p-6 sm:p-8">
               <button
                 onClick={onClose}
                 className="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors"
+                aria-label="Fermer la modal"
               >
                 <X size={18} className="text-text-secondary" />
               </button>
 
-              <h2 className="type-display-sm text-text-primary mb-4 pr-10">
+              <h2 id="modal-title" className="type-display-sm text-text-primary mb-4 pr-10">
                 Où trouver mon SIRET ?
               </h2>
 

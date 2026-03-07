@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -16,8 +17,9 @@ import {
 import { useRouter } from "next/navigation";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
 import { offers } from "@/lib/offersData";
-import Gem3D from "@/components/Gem3D";
 import { MotionButton } from "@livia/ui";
+
+const Gem3D = dynamic(() => import("@/components/Gem3D"), { ssr: false });
 
 /* ══════════════════════════════════════════════
    THANK YOU — 2 phases :

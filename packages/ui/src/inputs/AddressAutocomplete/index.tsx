@@ -4,6 +4,7 @@ import React, {
   InputHTMLAttributes,
   useEffect,
   useRef,
+  useId,
 } from "react";
 import { Loader2 } from "lucide-react";
 import { useAddressFetch, type SelectionData } from "./hooks/useAddressFetch";
@@ -48,6 +49,7 @@ const AddressAutocomplete = React.forwardRef<
     },
     ref
   ) => {
+    const id = useId();
     const {
       inputValue,
       suggestions,
@@ -106,7 +108,7 @@ const AddressAutocomplete = React.forwardRef<
     return (
       <div className="w-full relative" ref={containerRef} {...(hasError ? { "data-field-error": "" } : {})}>
         {label && (
-          <label className="block text-[13px] font-medium text-text-primary mb-1.5">
+          <label htmlFor={id} className="block text-[13px] font-medium text-text-primary mb-1.5">
             {label}
             {required && <span className="text-error ml-0.5">*</span>}
           </label>
@@ -122,6 +124,7 @@ const AddressAutocomplete = React.forwardRef<
           <div className="relative">
             <input
               ref={inputRef}
+              id={id}
               type="text"
               value={inputValue}
               onChange={handleInputChange}

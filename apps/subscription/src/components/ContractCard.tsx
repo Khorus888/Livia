@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { memo, useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, ChevronsDown } from "lucide-react";
 import { AnimatedCheck, ExpressiveCheckbox } from "@livia/ui";
@@ -28,7 +28,7 @@ interface ContractCardProps {
   index: number;
 }
 
-export default function ContractCard({
+function ContractCard({
   document: doc,
   state,
   onToggle,
@@ -157,9 +157,9 @@ export default function ContractCard({
             <div className="px-4 sm:px-5 pb-5">
               {/* ── Summary bullets ── */}
               <div className="mb-4 pl-1">
-                {doc.summaryPoints.map((point, i) => (
+                {doc.summaryPoints.map((point) => (
                   <div
-                    key={i}
+                    key={`point-${point.slice(0, 20)}`}
                     className="flex items-start gap-2.5 py-1"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-[7px]" />
@@ -180,14 +180,14 @@ export default function ContractCard({
                   scrollbarColor: "var(--color-border) transparent",
                 }}
               >
-                {doc.sections.map((section, sIdx) => (
-                  <div key={sIdx}>
+                {doc.sections.map((section) => (
+                  <div key={`section-${section.heading.slice(0, 20)}`}>
                     <h4 className="text-[13px] font-bold text-text-primary mb-2">
                       {section.heading}
                     </h4>
-                    {section.paragraphs.map((para, pIdx) => (
+                    {section.paragraphs.map((para) => (
                       <p
-                        key={pIdx}
+                        key={`para-${para.slice(0, 20)}`}
                         className="text-[12px] text-text-secondary leading-relaxed mb-2 last:mb-0"
                       >
                         {para}
@@ -280,3 +280,5 @@ export default function ContractCard({
     </motion.div>
   );
 }
+
+export default memo(ContractCard);
