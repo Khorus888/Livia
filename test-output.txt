@@ -1,0 +1,245 @@
+
+> livia-monorepo@0.1.0 test:subscription
+> npm run test -w apps/subscription --reporter=verbose
+
+
+> @livia/subscription@0.1.0 test
+> vitest
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/sessions/vibrant-optimistic-lamport/mnt/subscription V1/apps/subscription[39m
+
+ [31m❯[39m src/__tests__/accessibility-audit.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m src/__tests__/security-validation.test.ts [2m([22m[2m81 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 27[2mms[22m[39m
+       [32m✓[39m should accept valid French IBAN 1[32m 1[2mms[22m[39m
+[31m       [31m×[31m should accept valid French IBAN 2[39m[32m 11[2mms[22m[39m
+       [32m✓[39m should accept valid French IBAN with spaces[32m 0[2mms[22m[39m
+       [32m✓[39m should accept valid German IBAN 1[32m 0[2mms[22m[39m
+[31m       [31m×[31m should accept valid German IBAN 2[39m[32m 1[2mms[22m[39m
+       [32m✓[39m should accept valid German IBAN with spaces[32m 0[2mms[22m[39m
+       [32m✓[39m should accept valid Spanish IBAN 1[32m 0[2mms[22m[39m
+[31m       [31m×[31m should accept valid Spanish IBAN 2[39m[32m 3[2mms[22m[39m
+       [32m✓[39m should accept valid Italian IBAN 1[32m 0[2mms[22m[39m
+[31m       [31m×[31m should accept valid Italian IBAN 2[39m[32m 0[2mms[22m[39m
+       [32m✓[39m should accept valid Dutch IBAN[32m 0[2mms[22m[39m
+       [32m✓[39m should accept valid Belgian IBAN[32m 0[2mms[22m[39m
+     [32m✓[39m should reject IBAN with wrong checksum[32m 0[2mms[22m[39m
+     [32m✓[39m should reject IBAN with checksum 00[32m 0[2mms[22m[39m
+     [32m✓[39m should reject IBAN too short[32m 0[2mms[22m[39m
+     [32m✓[39m should reject IBAN too long (>34 chars)[32m 0[2mms[22m[39m
+     [32m✓[39m should reject IBAN with invalid country code[32m 0[2mms[22m[39m
+     [32m✓[39m should reject IBAN with non-alphanumeric characters[32m 0[2mms[22m[39m
+     [32m✓[39m should reject IBAN starting with numbers[32m 0[2mms[22m[39m
+     [32m✓[39m should reject completely invalid IBAN[32m 0[2mms[22m[39m
+       [32m✓[39m should accept Paris (01)[32m 0[2mms[22m[39m
+       [32m✓[39m should accept North-West (02)[32m 0[2mms[22m[39m
+       [32m✓[39m should accept North-East (03)[32m 0[2mms[22m[39m
+       [32m✓[39m should accept South-East (04)[32m 0[2mms[22m[39m
+       [32m✓[39m should accept South-West (05)[32m 0[2mms[22m[39m
+       [32m✓[39m should accept Orange/SFR mobile (06)[32m 0[2mms[22m[39m
+       [32m✓[39m should accept Bouygues/Free mobile (07)[32m 0[2mms[22m[39m
+       [32m✓[39m should accept service numbers (08)[32m 0[2mms[22m[39m
+       [32m✓[39m should accept VoIP/internet lines (09)[32m 0[2mms[22m[39m
+       [32m✓[39m should accept +33 format for mobile[32m 0[2mms[22m[39m
+       [32m✓[39m should accept +33 format for fixed line[32m 0[2mms[22m[39m
+       [32m✓[39m should tolerate common error +330612345678[32m 0[2mms[22m[39m
+       [32m✓[39m should accept national format 0262[32m 0[2mms[22m[39m
+       [32m✓[39m should accept international format +262[32m 0[2mms[22m[39m
+       [32m✓[39m should accept national format 0590[32m 0[2mms[22m[39m
+       [32m✓[39m should accept international format +590[32m 0[2mms[22m[39m
+       [32m✓[39m should accept national format 0596[32m 0[2mms[22m[39m
+       [32m✓[39m should accept international format +596[32m 0[2mms[22m[39m
+       [32m✓[39m should accept national format 0594[32m 0[2mms[22m[39m
+       [32m✓[39m should accept international format +594[32m 0[2mms[22m[39m
+       [32m✓[39m should accept national format 0269[32m 0[2mms[22m[39m
+       [32m✓[39m should accept international format +269[32m 0[2mms[22m[39m
+       [32m✓[39m should accept national format 0508[32m 0[2mms[22m[39m
+       [32m✓[39m should accept international format +508[32m 0[2mms[22m[39m
+       [32m✓[39m should accept international format +687[32m 0[2mms[22m[39m
+       [32m✓[39m should accept international format +689[32m 0[2mms[22m[39m
+       [32m✓[39m should accept international format +681[32m 0[2mms[22m[39m
+     [32m✓[39m should reject XSS payload: <script>alert('xss')</script>...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject XSS payload: <img src=x onerror=alert('xss'...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject XSS payload: <svg onload="alert('xss')">...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject XSS payload: javascript:alert('xss')...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject XSS payload: <iframe src='javascript:alert(...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject XSS payload: <body onload=alert('xss')>...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject SQL injection: ' OR '1'='1...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject SQL injection: ' OR 1=1 --...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject SQL injection: '; DROP TABLE users; --...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject SQL injection: 1' UNION SELECT * FROM users -...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject SQL injection: admin' --...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject path traversal: ../../etc/passwd[32m 0[2mms[22m[39m
+     [32m✓[39m should reject path traversal: ..\..\..\windows\system32[32m 0[2mms[22m[39m
+     [32m✓[39m should reject path traversal: ../../../../../../../etc/shadow[32m 0[2mms[22m[39m
+     [32m✓[39m should reject path traversal: ....//....//....//etc/passwd[32m 0[2mms[22m[39m
+     [32m✓[39m should reject phone with null byte[32m 0[2mms[22m[39m
+     [32m✓[39m should reject IBAN with null byte[32m 0[2mms[22m[39m
+     [32m✓[39m should reject HTML entity payload: &lt;script&gt;alert('xss')&lt;...[32m 0[2mms[22m[39m
+     [32m✓[39m should reject HTML entity payload: &#60;script&#62;alert('xss')&#...[32m 0[2mms[22m[39m
+     [32m✓[39m should handle very long phone attempts without crashing[32m 0[2mms[22m[39m
+     [32m✓[39m should handle very long IBAN attempts without crashing[32m 0[2mms[22m[39m
+     [32m✓[39m should handle repeated whitespace without crashing[32m 1[2mms[22m[39m
+     [32m✓[39m should accept valid format with basic checks[32m 0[2mms[22m[39m
+     [32m✓[39m should accept minimum 14 chars for legacy compatibility[32m 0[2mms[22m[39m
+[31m     [31m×[31m should reject less than 14 characters[39m[32m 3[2mms[22m[39m
+     [32m✓[39m should reject more than 34 characters[32m 0[2mms[22m[39m
+     [32m✓[39m should reject with leading/trailing spaces[32m 0[2mms[22m[39m
+     [32m✓[39m should not validate checksum in basic mode[32m 0[2mms[22m[39m
+     [32m✓[39m should reject phone with emoji[32m 0[2mms[22m[39m
+     [32m✓[39m should reject phone with alphabetic separators[32m 0[2mms[22m[39m
+     [32m✓[39m should handle phone with all same digit[32m 0[2mms[22m[39m
+     [32m✓[39m should reject email addresses in phone field[32m 0[2mms[22m[39m
+     [32m✓[39m should reject credit card patterns in IBAN field[32m 0[2mms[22m[39m
+     [32m✓[39m should reject URLs in IBAN field[32m 0[2mms[22m[39m
+ [32m✓[39m src/__tests__/user-flows.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/__tests__/edge-cases.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/__tests__/monorepo-imports.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1475[2mms[22m[39m
+     [33m[2m✓[22m[39m exports all 13 UI components [33m 1470[2mms[22m[39m
+ [32m✓[39m src/__tests__/ContractCard.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 301[2mms[22m[39m
+ [32m✓[39m src/__tests__/tunnel-structure.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 122[2mms[22m[39m
+ [32m✓[39m src/__tests__/ui-components.test.tsx [2m([22m[2m29 tests[22m[2m)[22m[33m 339[2mms[22m[39m
+ [32m✓[39m src/__tests__/MotionButton.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m src/__tests__/monorepo-structure.test.ts [2m([22m[2m69 tests[22m[2m)[22m[33m 776[2mms[22m[39m
+ [32m✓[39m src/__tests__/AnimatedPrice.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m src/__tests__/REQUIRED_SECTIONS.test.ts [2m([22m[2m44 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/__tests__/useOnboardingStore.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/__tests__/validators-phone.test.ts [2m([22m[2m45 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/__tests__/signatureSchema.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/__tests__/validators-iban.test.ts [2m([22m[2m50 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/__tests__/StepProgressBar.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/__tests__/useSignatureForm.formatters.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/accessibility-audit.test.tsx[2m [ src/__tests__/accessibility-audit.test.tsx ][22m
+[31m[1mError[22m: Failed to resolve import "@testing-library/user-event" from "src/__tests__/accessibility-audit.test.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36m/sessions/vibrant-optimistic-lamport/mnt/subscription V1/apps/subscription/src/__tests__/accessibility-audit.test.tsx[39m:18:22
+[33m  2  |  import { describe, it, expect, vi } from "vitest";
+  3  |  import { render, screen } from "@testing-library/react";
+  4  |  import userEvent from "@testing-library/user-event";
+     |                         ^
+  5  |  import TextInput from "@livia/ui/components/TextInput";
+  6  |  import MotionButton from "@livia/ui/components/MotionButton";[39m
+[90m [2m❯[22m TransformPluginContext._formatLog ../../../subscription%20V1/node_modules/vite/dist/node/chunks/config.js:[2m28999:43[22m[39m
+[90m [2m❯[22m TransformPluginContext.error ../../../subscription%20V1/node_modules/vite/dist/node/chunks/config.js:[2m28996:14[22m[39m
+[90m [2m❯[22m normalizeUrl ../../../subscription%20V1/node_modules/vite/dist/node/chunks/config.js:[2m27119:18[22m[39m
+[90m [2m❯[22m ../../../subscription%20V1/node_modules/vite/dist/node/chunks/config.js:[2m27177:32[22m[39m
+[90m [2m❯[22m TransformPluginContext.transform ../../../subscription%20V1/node_modules/vite/dist/node/chunks/config.js:[2m27145:4[22m[39m
+[90m [2m❯[22m EnvironmentPluginContainer.transform ../../../subscription%20V1/node_modules/vite/dist/node/chunks/config.js:[2m28797:14[22m[39m
+[90m [2m❯[22m loadAndTransform ../../../subscription%20V1/node_modules/vite/dist/node/chunks/config.js:[2m22670:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/security-validation.test.ts[2m > [22mIBAN validation — Valid IBANs from multiple countries[2m > [22mFrench IBANs (27 characters)[2m > [22mshould accept valid French IBAN 2
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/__tests__/security-validation.test.ts:[2m27:58[22m[39m
+    [90m 25| [39m
+    [90m 26| [39m    [34mit[39m([32m"should accept valid French IBAN 2"[39m[33m,[39m () [33m=>[39m {
+    [90m 27| [39m      [34mexpect[39m([34misValidIban[39m([32m"FR7630006000010123456789012"[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   | [39m                                                         [31m^[39m
+    [90m 28| [39m    })[33m;[39m
+    [90m 29| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/security-validation.test.ts[2m > [22mIBAN validation — Valid IBANs from multiple countries[2m > [22mGerman IBANs (22 characters)[2m > [22mshould accept valid German IBAN 2
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/__tests__/security-validation.test.ts:[2m41:55[22m[39m
+    [90m 39| [39m
+    [90m 40| [39m    [34mit[39m([32m"should accept valid German IBAN 2"[39m[33m,[39m () [33m=>[39m {
+    [90m 41| [39m      [34mexpect[39m([34misValidIban[39m([32m"DE7551050015000000000000"[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   | [39m                                                      [31m^[39m
+    [90m 42| [39m    })[33m;[39m
+    [90m 43| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/security-validation.test.ts[2m > [22mIBAN validation — Valid IBANs from multiple countries[2m > [22mSpanish IBANs (24 characters)[2m > [22mshould accept valid Spanish IBAN 2
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/__tests__/security-validation.test.ts:[2m55:55[22m[39m
+    [90m 53| [39m
+    [90m 54| [39m    [34mit[39m([32m"should accept valid Spanish IBAN 2"[39m[33m,[39m () [33m=>[39m {
+    [90m 55| [39m      [34mexpect[39m([34misValidIban[39m([32m"ES7523100123450000001234"[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   | [39m                                                      [31m^[39m
+    [90m 56| [39m    })[33m;[39m
+    [90m 57| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/security-validation.test.ts[2m > [22mIBAN validation — Valid IBANs from multiple countries[2m > [22mItalian IBANs (27 characters)[2m > [22mshould accept valid Italian IBAN 2
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/__tests__/security-validation.test.ts:[2m65:58[22m[39m
+    [90m 63| [39m
+    [90m 64| [39m    [34mit[39m([32m"should accept valid Italian IBAN 2"[39m[33m,[39m () [33m=>[39m {
+    [90m 65| [39m      [34mexpect[39m([34misValidIban[39m([32m"IT60Y7536080300000000000000"[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   | [39m                                                         [31m^[39m
+    [90m 66| [39m    })[33m;[39m
+    [90m 67| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/security-validation.test.ts[2m > [22mIBAN Basic validation (legacy, no checksum)[2m > [22mshould reject less than 14 characters
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/__tests__/security-validation.test.ts:[2m361:49[22m[39m
+    [90m359| [39m
+    [90m360| [39m  [34mit[39m([32m"should reject less than 14 characters"[39m[33m,[39m () [33m=>[39m {
+    [90m361| [39m    [34mexpect[39m([34misValidIbanBasic[39m([32m"FR1420041010050"[39m))[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m   | [39m                                                [31m^[39m
+    [90m362| [39m  })[33m;[39m
+    [90m363| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m16 passed[39m[22m[90m (18)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m548 passed[39m[22m[90m (553)[39m
+[2m   Start at [22m 11:22:43
+[2m   Duration [22m 30.51s[2m (transform 1.31s, setup 7.65s, import 7.92s, tests 3.21s, environment 60.97s)[22m
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /sessions/vibrant-optimistic-lamport/mnt/subscription V1/apps/subscription
+npm error workspace @livia/subscription@0.1.0
+npm error location /sessions/vibrant-optimistic-lamport/mnt/subscription V1/apps/subscription
+npm error command failed
+npm error command sh -c vitest

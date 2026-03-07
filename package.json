@@ -16,5 +16,8 @@
     "build:all": "npm run build:subscription && npm run build:website && npm run build:client",
     "test:subscription": "npm run test -w apps/subscription",
     "test:all": "npm run test:subscription"
+  },
+  "devDependencies": {
+    "@testing-library/user-event": "^14.6.1"
   }
 }
