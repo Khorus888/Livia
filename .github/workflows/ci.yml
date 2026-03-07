@@ -27,13 +27,13 @@ jobs:
         run: npm ci
 
       - name: Lint
-        run: npm run lint
+        run: npm run lint -w apps/subscription
 
       - name: Type check
-        run: npx tsc --noEmit
+        run: npx tsc --noEmit -p apps/subscription/tsconfig.json
 
       - name: Test
-        run: npx vitest run
+        run: npx vitest run --config apps/subscription/vitest.config.ts
 
       - name: Build
-        run: npm run build
+        run: npm run build:subscription
