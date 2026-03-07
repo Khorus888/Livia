@@ -86,7 +86,7 @@ export default function ExpressiveCheckbox({
 
         {/* Box */}
         <motion.span
-          className={`relative z-10 flex items-center justify-center w-5 h-5 rounded-md border-2 transition-colors duration-200 ${
+          className={`relative z-10 flex items-center justify-center w-6 h-6 min-w-[24px] min-h-[24px] rounded-md border-2 transition-colors duration-200 ${
             checked
               ? "bg-primary border-primary"
               : "bg-transparent border-text-tertiary group-hover/cb:border-primary"

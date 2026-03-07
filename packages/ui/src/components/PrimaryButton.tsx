@@ -17,7 +17,7 @@ export default function PrimaryButton({
   ...props
 }: PrimaryButtonProps) {
   const base =
-    "inline-flex items-center justify-center px-7 py-3 rounded-button text-[14px] font-semibold tracking-[-0.01em] transition-default";
+    "inline-flex items-center justify-center px-7 py-3 rounded-button text-[14px] font-semibold tracking-[-0.01em] transition-default min-h-[44px]";
 
   const variants = {
     filled: disabled

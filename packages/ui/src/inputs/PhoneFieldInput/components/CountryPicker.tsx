@@ -123,7 +123,7 @@ export default function CountryPicker({
       type="button"
       onClick={() => onSelectCountry(c.iso2)}
       onMouseEnter={() => setHighlightedIndex(index)}
-      className={`w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors duration-100 ${
+      className={`w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors duration-100 min-h-[44px] ${
         isSelected ? "bg-[var(--color-primary-light)]" : ""
       } ${
         isHighlighted ? "bg-[var(--color-surface-secondary)]" : "hover:bg-[var(--color-surface-secondary)]"

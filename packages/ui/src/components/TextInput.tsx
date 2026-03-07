@@ -45,7 +45,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
             <input
               ref={ref}
               id={inputId}
-              className={`w-full px-5 py-3.5 text-[16px] text-text-primary placeholder:text-text-tertiary bg-surface-card transition-default focus:outline-none ${
+              className={`w-full px-5 py-3.5 text-[16px] text-text-primary placeholder:text-text-tertiary bg-surface-card transition-default focus:outline-none min-h-[44px] ${
                 hasError
                   ? "rounded-[12px] border-0 focus:ring-2 focus:ring-error/20"
                   : "rounded-input border border-border hover:border-border-hover focus:ring-2 focus:ring-primary/15 focus:border-border-focus"

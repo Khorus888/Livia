@@ -72,7 +72,7 @@ function ProgressBarInner({ target }: { target: number }) {
   }, [target, progress]);
 
   return (
-    <div className="w-full h-[3px] bg-surface-container/60 relative overflow-hidden">
+    <div className="w-full h-1.5 bg-surface-container/60 relative overflow-hidden">
       {/* Main bar */}
       <motion.div
         className="absolute top-0 left-0 h-full rounded-r-full"

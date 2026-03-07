@@ -85,6 +85,7 @@ export default function GetSignatureInformationsPage() {
               label="Numéro SIRET"
               placeholder="XXX XXX XXX XXXXX"
               required
+              inputMode="numeric"
               error={touched.siret ? errors.siret?.message : undefined}
               valid={valid.siret}
               {...field("siret", {
@@ -167,6 +168,7 @@ export default function GetSignatureInformationsPage() {
                 label="Code postal"
                 placeholder="75002"
                 required
+                inputMode="numeric"
                 autoComplete="postal-code"
                 error={touched.addressPostcode ? errors.addressPostcode?.message : undefined}
                 valid={valid.addressPostcode}
@@ -243,6 +245,7 @@ export default function GetSignatureInformationsPage() {
               label="RIB / IBAN (prélèvement)"
               placeholder="FR76 XXXX XXXX XXXX XXXX XXXX XXX"
               required
+              inputMode="text"
               error={touched.iban ? errors.iban?.message : undefined}
               valid={valid.iban}
               {...field("iban", {
@@ -279,6 +282,7 @@ export default function GetSignatureInformationsPage() {
                     label="RIB / IBAN (remboursement)"
                     placeholder="FR76 XXXX XXXX XXXX XXXX XXXX XXX"
                     required
+                    inputMode="text"
                     error={touched.ibanRefund ? errors.ibanRefund?.message : undefined}
                     valid={valid.ibanRefund}
                     {...field("ibanRefund", {

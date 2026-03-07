@@ -108,7 +108,7 @@ export default function SiretHelpModal({ open, onClose }: SiretHelpModalProps) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 80 }}
             transition={spring}
-            className="fixed top-0 right-0 h-full w-full max-w-md bg-surface z-50 shadow-panel overflow-y-auto"
+            className="fixed top-0 right-0 h-full w-full max-w-md bg-surface z-50 shadow-panel overflow-y-auto max-h-[100vh] mx-4 lg:mx-0 rounded-l-2xl lg:rounded-none"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"

@@ -70,7 +70,7 @@ export default function StepLayout({
       {/* ── Content Area ── */}
       <div className="flex-1 flex flex-col lg:flex-row">
         <div className="flex-1 flex justify-center">
-          <div className="w-full max-w-content px-5 sm:px-6 py-8 sm:py-12 lg:py-14 animate-fade-in-up">
+          <div className="w-full max-w-content px-4 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-12 animate-fade-in-up">
             {children}
           </div>
         </div>

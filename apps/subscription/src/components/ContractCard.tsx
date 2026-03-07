@@ -170,16 +170,20 @@ function ContractCard({
                 ))}
               </div>
 
-              {/* ── Scrollable legal text ── */}
+              {/* ── Scrollable legal text with fade gradient at bottom ── */}
               <div
                 ref={contentRef}
                 onScroll={handleScroll}
-                className="max-h-[280px] overflow-y-auto rounded-xl bg-surface-secondary/50 border border-border/30 p-4 sm:p-5 space-y-5 scrollbar-thin"
+                className="max-h-[280px] overflow-y-auto rounded-xl bg-surface-secondary/50 border border-border/30 p-4 sm:p-5 space-y-5 scrollbar-thin relative"
                 style={{
                   scrollbarWidth: "thin",
                   scrollbarColor: "var(--color-border) transparent",
                 }}
               >
+                {/* Gradient fade at bottom to indicate more content */}
+                {!hasScrolledToBottom && (
+                  <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[var(--color-surface-secondary)] to-transparent rounded-b-xl pointer-events-none" />
+                )}
                 {doc.sections.map((section, sectionIndex) => (
                   <div key={`section-${sectionIndex}`}>
                     <h4 className="text-[13px] font-bold text-text-primary mb-2">
