@@ -238,50 +238,50 @@
   --color-secondary-container: #2C2C2E;  /* Fond badge + barre loading en dark */
   --color-on-secondary-container: #FFFFFF; /* Texte blanc sur badge dark */
 
-  /* ── Tertiary = Couleur Gemme Émeraude UNIQUEMENT (néon en dark) ── */
-  --color-tertiary: #30D158;              /* Vert Fluo Revolut dark */
+  /* ── Tertiary = Couleur Gemme Émeraude UNIQUEMENT (iOS green) ── */
+  --color-tertiary: #32D74B;              /* Vert iOS dark */
   --color-on-tertiary: #003921;
   --color-tertiary-container: #0A3D20;
   --color-on-tertiary-container: #6EE7B7;
 
-  /* ── Custom gem accent colors (néon en dark) ── */
-  --color-gem-rubis: #FF4D4D;            /* Rouge Néon */
-  --color-gem-emeraude: #30D158;         /* Vert Fluo */
-  --color-gem-saphir: #3A8BFF;           /* Bleu Azur Lumineux */
+  /* ── Custom gem accent colors (iOS system colors ajustés) ── */
+  --color-gem-rubis: #FF453A;            /* Rouge iOS — Sinistres, Urgences */
+  --color-gem-emeraude: #32D74B;         /* Vert iOS — Économies, Succès */
+  --color-gem-saphir: #0A84FF;           /* Bleu iOS — Liens, Boutons d'action */
 
-  /* ── Surfaces (Dark #121212 base) ── */
-  --color-surface: #121212;              /* --bg-app dark */
-  --color-surface-dim: #121212;          /* Fond sombre */
+  /* ── Surfaces (True Black OLED — se fond avec les bords d'écran) ── */
+  --color-surface: #000000;              /* Vrai noir OLED pur */
+  --color-surface-dim: #000000;          /* Fond sombre */
   --color-surface-bright: #3A3A3C;       /* iOS system gray 5 */
-  --color-surface-lowest: #121212;       /* Fond le plus sombre */
-  --color-surface-low: #121212;          /* --bg-app — FOND DE PAGE */
-  --color-surface-container: #1E1E1E;    /* --bg-card dark — gris anthracite */
+  --color-surface-lowest: #000000;       /* Fond le plus sombre */
+  --color-surface-low: #000000;          /* --bg-app — FOND DE PAGE */
+  --color-surface-container: #1C1C1E;    /* --bg-card dark — gris iOS standard (Wallet) */
   --color-surface-high: #2C2C2E;         /* --bg-button-secondary dark */
   --color-surface-highest: #3A3A3C;      /* iOS system gray 5 */
   --color-surface-variant: #48484A;      /* iOS system gray 4 */
 
   /* Aliases sémantiques */
-  --color-surface-card: #1E1E1E;         /* --bg-card dark — légèrement plus clair que bg */
-  --color-surface-secondary: #2C2C2E;    /* bg-button-secondary */
+  --color-surface-card: #1C1C1E;         /* --bg-card dark — gris iOS Wallet */
+  --color-surface-secondary: #2C2C2E;    /* bg-button-secondary + éléments interactifs */
   --color-surface-tertiary: var(--color-surface-high);
 
-  /* ── Text (haut contraste OLED) ── */
-  --color-text-primary: #FFFFFF;         /* --text-primary dark — blanc pur */
-  --color-text-secondary: #8E8E93;       /* --text-secondary dark — iOS system gray */
-  --color-text-tertiary: #636366;         /* iOS system gray 2 */
+  /* ── Text (blanc transparent pour éviter la fatigue visuelle) ── */
+  --color-text-primary: rgba(255, 255, 255, 0.87);  /* blanc légèrement transparent — anti-fatigue */
+  --color-text-secondary: #8E8E93;       /* --text-secondary dark — iOS system gray classique */
+  --color-text-tertiary: #636366;         /* timestamps, dates, placeholders */
   --color-text-inverse: #000000;         /* Noir */
 
-  /* ── Borders (subtiles sur noir) ── */
-  --color-border: #38383A;               /* iOS separator dark */
-  --color-border-hover: #48484A;          /* Hover */
-  --color-border-focus: #FFFFFF;          /* Focus = blanc */
+  /* ── Borders (blanc transparent — s'adapte au fond) ── */
+  --color-border: rgba(255, 255, 255, 0.08);  /* ultra-subtil sur noir OLED */
+  --color-border-hover: rgba(255, 255, 255, 0.15);  /* Hover */
+  --color-border-focus: rgba(255, 255, 255, 0.60);  /* Focus = bordure active, moins agressif */
 
   /* ── Feedback ── */
-  --color-success: #30D158;              /* iOS system green dark */
+  --color-success: #32D74B;              /* Reprend l'émeraude iOS */
   --color-success-light: #0A3D20;
   --color-success-container: #1A4D2E;    /* MD3 Success Container dark */
   --color-on-success-container: #A7F3C9; /* MD3 On Success Container dark — vert clair */
-  --color-error: #FF4D4D;                /* Rouge Néon Revolut dark */
+  --color-error: #FF453A;                /* Reprend le rubis iOS */
   --color-error-light: #5C1A1A;
 
   /* ── Inverse ── */
@@ -294,9 +294,9 @@
   --color-disabled-text: #FFFFFF38;
 
   /* ── Gem column backgrounds (OffersTable) — dark ── */
-  --color-gem-rubis-bg: rgba(255,77,77,0.12);
-  --color-gem-emeraude-bg: rgba(48,209,88,0.12);
-  --color-gem-saphir-bg: rgba(58,139,255,0.12);
+  --color-gem-rubis-bg: rgba(255,69,58,0.12);
+  --color-gem-emeraude-bg: rgba(50,215,75,0.12);
+  --color-gem-saphir-bg: rgba(10,132,255,0.12);
   --color-gem-rubis-text: #FF8A8A;
   --color-gem-emeraude-text: #6EE7B7;
   --color-gem-saphir-text: #93C5FD;
@@ -350,28 +350,28 @@
   --color-confetti-10: #86EFAC;
 
   /* ── SVG gem decorative palettes — dark (néon / lumineux) ── */
-  --gem-rubis-main: #FF4D4D;
+  --gem-rubis-main: #FF453A;
   --gem-rubis-light: #FCA5A5;
   --gem-rubis-dark: #991B1B;
   --gem-rubis-mid: #EF4444;
-  --gem-rubis-glow: rgba(255,77,77,0.3);
-  --gem-rubis-glow-hover: rgba(255,77,77,0.5);
+  --gem-rubis-glow: rgba(255,69,58,0.3);
+  --gem-rubis-glow-hover: rgba(255,69,58,0.5);
   --gem-rubis-grad-from: #FCA5A5;
   --gem-rubis-grad-to: #EF4444;
-  --gem-emeraude-main: #30D158;
+  --gem-emeraude-main: #32D74B;
   --gem-emeraude-light: #86EFAC;
   --gem-emeraude-dark: #065F46;
   --gem-emeraude-mid: #34D399;
-  --gem-emeraude-glow: rgba(48,209,88,0.3);
-  --gem-emeraude-glow-hover: rgba(48,209,88,0.5);
+  --gem-emeraude-glow: rgba(50,215,75,0.3);
+  --gem-emeraude-glow-hover: rgba(50,215,75,0.5);
   --gem-emeraude-grad-from: #86EFAC;
   --gem-emeraude-grad-to: #34D399;
-  --gem-saphir-main: #3A8BFF;
+  --gem-saphir-main: #0A84FF;
   --gem-saphir-light: #93C5FD;
   --gem-saphir-dark: #1E3A8A;
   --gem-saphir-mid: #60A5FA;
-  --gem-saphir-glow: rgba(58,139,255,0.3);
-  --gem-saphir-glow-hover: rgba(58,139,255,0.5);
+  --gem-saphir-glow: rgba(10,132,255,0.3);
+  --gem-saphir-glow-hover: rgba(10,132,255,0.5);
   --gem-saphir-grad-from: #93C5FD;
   --gem-saphir-grad-to: #60A5FA;
 
@@ -418,9 +418,9 @@
   --color-slider-complete: #34D399;
   --color-slider-shimmer: rgba(255,255,255,0.12);
 
-  /* ── Shadows (quasi invisibles sur noir — depth via border) ── */
-  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --shadow-elevated: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 32px rgba(0, 0, 0, 0.6);
+  /* ── Shadows (contour interne subtil pour détacher du noir OLED) ── */
+  --shadow-card: inset 0 0 0 1px rgba(255, 255, 255, 0.05);  /* léger contour blanc interne */
+  --shadow-elevated: 0 16px 32px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.08);  /* ombre + contour pour menus/pop-ups */
   --shadow-glow: 0 0 24px rgba(255, 255, 255, 0.04);
   --shadow-panel: 0 20px 60px rgba(0, 0, 0, 0.70), 0 4px 16px rgba(0, 0, 0, 0.40);
 

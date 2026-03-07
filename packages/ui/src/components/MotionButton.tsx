@@ -64,7 +64,7 @@ export default function MotionButton({
       onClick={handleClick}
       disabled={disabled}
       className={`group/btn relative overflow-hidden transition-opacity ${
-        disabled ? "opacity-40 cursor-not-allowed" : ""
+        disabled ? "opacity-40 cursor-not-allowed pointer-events-none" : ""
       } ${className}`}
       whileTap={disabled ? {} : { scale: 0.96 }}
       whileHover={disabled ? {} : { scale: 1.02 }}

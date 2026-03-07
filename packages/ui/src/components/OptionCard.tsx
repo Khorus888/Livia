@@ -46,8 +46,8 @@ function OptionCard({
       className={`group relative w-full flex items-center text-left p-5 sm:p-6 rounded-card border overflow-hidden min-h-[44px]
         transition-all duration-300 spring-spatial ${
         isActive
-          ? "border-primary bg-primary-light shadow-md scale-[0.99] ring-1 ring-primary/20"
-          : "border-border bg-surface-card shadow-card hover:border-primary/40 hover:bg-primary-light/50 hover:shadow-elevated"
+          ? "border-border-focus bg-primary-light shadow-md scale-[0.99] ring-1 ring-border-focus/20"
+          : "border-[#2E2E30] bg-surface-card shadow-card hover:border-border-focus/40 hover:bg-primary-light/50 hover:shadow-elevated"
       }`}
     >
       {/* Ripple effect (Material Design signature) */}

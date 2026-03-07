@@ -39,7 +39,7 @@ function AccordionSection({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="bg-surface-card rounded-card border border-border/60 overflow-hidden transition-all duration-300 shadow-card">
+    <div className="bg-surface-card rounded-card border border-[#2E2E30] overflow-hidden transition-all duration-300 shadow-card">
       <button
         type="button"
         onClick={() => setOpen(!open)}
@@ -190,7 +190,7 @@ function ReassurancePanel() {
       />
 
       {/* Badge note — M3 Expressive tonal container */}
-      <div className="flex items-center gap-3 bg-surface-card border border-border/60 px-5 py-3.5 rounded-card w-fit shadow-card">
+      <div className="flex items-center gap-3 bg-surface-card border border-[#2E2E30] px-5 py-3.5 rounded-card w-fit shadow-card">
         <div className="flex text-[var(--color-star)] gap-0.5">
           {[...Array(5)].map((_, idx) => (
             <Star key={`star-${idx}`} size={16} fill="currentColor" strokeWidth={0} />

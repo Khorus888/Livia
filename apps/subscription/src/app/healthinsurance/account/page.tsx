@@ -169,6 +169,7 @@ export default function AccountPage() {
               type="text"
               placeholder="Marie"
               autoComplete="given-name"
+              id="given-name"
               required
               error={touched.firstName ? errors.firstName?.message : undefined}
               valid={valid.firstName}
@@ -179,6 +180,7 @@ export default function AccountPage() {
               type="text"
               placeholder="Curie"
               autoComplete="family-name"
+              id="family-name"
               required
               error={touched.lastName ? errors.lastName?.message : undefined}
               valid={valid.lastName}
