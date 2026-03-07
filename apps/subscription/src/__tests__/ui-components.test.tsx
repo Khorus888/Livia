@@ -266,7 +266,8 @@ describe("InfoCallout", () => {
     );
     render(
       <InfoCallout
-        icon={MockIcon as React.ComponentType<{ size?: number; className?: string }>}
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        icon={MockIcon as any}
         title="Important"
         description="Détail de l'info"
       />
