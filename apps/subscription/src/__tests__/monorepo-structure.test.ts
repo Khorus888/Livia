@@ -229,9 +229,9 @@ describe("package.json configurations", () => {
     const appPkg = JSON.parse(
       fs.readFileSync(path.join(APP, "package.json"), "utf-8")
     );
-    expect(appPkg.dependencies["@livia/ui"]).toBe("workspace:*");
-    expect(appPkg.dependencies["@livia/tokens"]).toBe("workspace:*");
-    expect(appPkg.dependencies["@livia/shared"]).toBe("workspace:*");
+    expect(appPkg.dependencies["@livia/ui"]).toBe("*");
+    expect(appPkg.dependencies["@livia/tokens"]).toBe("*");
+    expect(appPkg.dependencies["@livia/shared"]).toBe("*");
   });
 
   it("@livia/ui package.json has correct exports", () => {

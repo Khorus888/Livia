@@ -22,9 +22,9 @@
     "react-international-phone": "^4.8.0",
     "zod": "^3.23.8",
     "zustand": "^4.5.5",
-    "@livia/ui": "workspace:*",
-    "@livia/tokens": "workspace:*",
-    "@livia/shared": "workspace:*"
+    "@livia/ui": "*",
+    "@livia/tokens": "*",
+    "@livia/shared": "*"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.9.1",
